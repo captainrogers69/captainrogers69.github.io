@@ -41,3 +41,11 @@ Two findings are false positives:
 ## After merge
 
 Run **Refresh contribution data** once by hand (Actions, then "Run workflow"). Then confirm a "pages build and deployment" run follows the bot commit. If none follows, deploy with `actions/deploy-pages` or push with a PAT (review finding, 2026-12-06).
+
+## Small fixes after review (2026-12-06)
+
+- **Internal files stay off the public site.** `_config.yml` keeps `docs/`, `scripts/` and both briefs out of GitHub Pages.
+- **Old links still work.** `404.html` sends the old template pages to `/` and the old résumé link to the current PDF.
+- **The data swap is atomic.** `build-data.sh` writes its temp files beside the output, so the final `mv` is a true rename. `OUT` can be overridden, so the self-test never touches the real data file.
+- **The check covers paths inside JavaScript.** `check-site.mjs` now verifies them and the frame images, and fails on placeholder copy. It found a broken PayX image path, now removed, and the placeholder "Short project description." in the PayX case view, now replaced with sourced copy.
+- **Finder files are untracked.** `.DS_Store` is now in `.gitignore`.

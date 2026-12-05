@@ -3,8 +3,9 @@
 # Bad or missing input exits non-zero and leaves the current file untouched.
 set -eu
 SRC=${1:-https://raw.githubusercontent.com/captainrogers69/captainrogers69/main/data/contributions.json}
-OUT="$(dirname "$0")/../assets/js/contrib-data.js"
-TMP=$(mktemp)
+# OUT can be overridden (the self-test writes to a temp file); temp files sit beside OUT so the mv is an atomic rename
+OUT=${OUT:-"$(dirname "$0")/../assets/js/contrib-data.js"}
+TMP=$(mktemp "$OUT.XXXXXX")
 trap 'rm -f "$TMP" "$TMP.js"' EXIT
 case "$SRC" in http*) curl -fsSL "$SRC" -o "$TMP" ;; *) cat "$SRC" > "$TMP" ;; esac
 # every field the page reads; a renamed field upstream would otherwise commit a file that blanks the site

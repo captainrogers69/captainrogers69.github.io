@@ -26,6 +26,19 @@ function checkRefs(page) {
   }
 }
 
+// (a2) asset paths written inside JS: quoted 'assets/…' / 'public/…' strings, and the frame map's
+// filenames (joined at run time onto IMG = 'assets/img/portfolio/')
+function checkJsPaths() {
+  const page = read('index.html'), data = read('assets/js/projects-data.js').replace(/^\s*\/\/.*$/gm, '');
+  for (const src of [page, data])
+    for (const [, v] of src.matchAll(/['"`]((?:assets|public)\/[^'"`$]+)['"`]/g))
+      if (!existsSync(r(decodeURI(v)))) fail('js path missing: ' + v);
+  if (/Short project description|Lorem ipsum/i.test(data)) fail('projects-data.js: placeholder copy would show in a case view');
+  const fr = page.match(/const FR=\{([\s\S]*?)\};/);
+  for (const [, f] of (fr ? fr[1] : '').matchAll(/'([\w.-]+\.(?:png|jpg))'/g))
+    if (!existsSync(r('assets/img/portfolio/' + f))) fail('frame image missing: ' + f);
+}
+
 // (b) data file shape
 function loadData() {
   const ctx = { window: {} };
@@ -63,6 +76,23 @@ function checkFinal() {
   const head = read('index.html').split('<body')[0];
   for (const k of ['og:title', 'og:description', 'og:image', 'rel="apple-touch-icon"'])
     if (!head.includes(k)) fail('head missing ' + k);
+  // internal docs stay off the public site
+  const cfg = existsSync(r('_config.yml')) ? read('_config.yml') : '';
+  for (const x of ['docs', 'scripts', 'REDESIGN-BRIEF.md', 'REDESIGN-BRIEF-v2.md'])
+    if (!new RegExp('^\\s*-\\s*' + x.replace('.', '\\.') + '\\s*$', 'm').test(cfg)) fail('_config.yml does not exclude ' + x);
+  // old template URLs and the old résumé redirect from 404.html to pages that exist
+  const nf = existsSync(r('404.html')) ? read('404.html') : '';
+  const map = nf.match(/const MOVED=(\{[\s\S]*?\});/);
+  if (!map) fail('404.html: no MOVED redirect map');
+  else {
+    const m = JSON.parse(map[1]);
+    for (const k of ['/about.html', '/portfolio.html', '/portfolio-details.html', '/project-details.html', '/public/%20Mayank_Yadav_Senior_Flutter_Engineer.pdf'])
+      if (!(k in m)) fail('404.html: no redirect for ' + k);
+    for (const v of Object.values(m)) if (v !== '/' && !existsSync(r(decodeURI(v)))) fail('404.html: redirect target missing ' + v);
+  }
+  // no Finder litter in git
+  const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.DS_Store'));
+  if (tracked.length) fail('tracked .DS_Store: ' + tracked.join(', '));
   const wf = read('.github/workflows/refresh-data.yml');
   if (wf.includes('[skip ci]')) fail('workflow: [skip ci] may stop the Pages deploy');
   const chk = wf.indexOf('node scripts/check-site.mjs'), commit = wf.indexOf('git-auto-commit-action');
@@ -74,29 +104,37 @@ function selfTest() {
   const data = r('assets/js/contrib-data.js');
   const orig = readFileSync(data);
   const dir = mkdtempSync(join(tmpdir(), 'cs-'));
+  const out = join(dir, 'contrib-data.js');
+  writeFileSync(out, 'window.CONTRIB = {};\n');
+  const outSha = () => createHash('sha256').update(readFileSync(out)).digest('hex');
+  const realBefore = sha('assets/js/contrib-data.js');
   const run = (name, body) => {
     const f = join(dir, name); writeFileSync(f, body);
-    try { execFileSync('sh', [r('scripts/build-data.sh'), f], { stdio: 'pipe' }); return 0; } catch { return 1; }
+    try { execFileSync('sh', [r('scripts/build-data.sh'), f], { stdio: 'pipe', env: { ...process.env, OUT: out } }); return 0; } catch { return 1; }
   };
   try {
     if (!existsSync(r('scripts/build-data.sh'))) return fail('scripts/build-data.sh not found');
-    const before = sha('assets/js/contrib-data.js');
+    const before = outSha();
     if (run('empty.json', '{}') !== 1) fail('self-test: {} accepted');
     if (run('bad.json', 'not json') !== 1) fail('self-test: invalid JSON accepted');
-    if (sha('assets/js/contrib-data.js') !== before) fail('self-test: bad input changed data file');
+    if (outSha() !== before) fail('self-test: bad input changed data file');
     const ok = { generated: '2099-01-01', stats: { total: 1, current_streak: 1, longest_streak: 1, best_day: {}, busiest_month: {} },
       lifetime: { total: 1, since: 2021, public_repos: 1 }, days: [{ date: '2099-01-01', count: 1 }] };
     const { lifetime, ...noLifetime } = ok;
     if (run('nolife.json', JSON.stringify(noLifetime)) !== 1) fail('self-test: input without lifetime accepted');
-    if (sha('assets/js/contrib-data.js') !== before) fail('self-test: incomplete input changed data file');
+    if (outSha() !== before) fail('self-test: incomplete input changed data file');
     if (run('ok.json', JSON.stringify(ok)) !== 0) fail('self-test: valid input rejected');
-    else if (loadData()?.generated !== '2099-01-01') fail('self-test: valid input not written');
+    else if (!readFileSync(out, 'utf8').includes('2099-01-01')) fail('self-test: valid input not written to OUT');
+    if (sha('assets/js/contrib-data.js') !== realBefore) fail('self-test: the real data file was modified');
+    const stray = execFileSync('ls', ['-a', dir], { encoding: 'utf8' }).split('\n').filter(f => f.startsWith('contrib-data.js.'));
+    if (stray.length) fail('self-test: temp files left beside OUT: ' + stray.join(' '));
   } finally { writeFileSync(data, orig); }
 }
 
 if (args.has('--self-test')) selfTest();
 else {
   for (const p of ['index.html', 'whoami/index.html', '404.html']) if (existsSync(r(p))) checkRefs(p);
+  checkJsPaths();
   checkData(); checkLock();
   if (args.has('--final')) checkFinal();
 }

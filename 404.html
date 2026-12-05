@@ -18,6 +18,12 @@ a{color:#0A84FF}a:focus-visible{outline:2px solid #0A84FF;outline-offset:3px}
 <p class="d">no such page</p>
 <p><a href="/">back to the portfolio</a></p>
 </main>
-<script>document.getElementById('path').textContent=location.pathname</script>
+<script>
+// pages from the old template, and the old résumé link, move to where they live now
+const MOVED={"/about.html":"/","/contact.html":"/","/services.html":"/","/service-details.html":"/","/starter-page.html":"/","/portfolio.html":"/","/portfolio-details.html":"/","/project-details.html":"/","/public/%20Mayank_Yadav_Senior_Flutter_Engineer.pdf":"/public/Mayank_FullStackFlutter%20v5.pdf"};
+const to=MOVED[location.pathname];
+if(to)location.replace(to);
+else document.getElementById('path').textContent=location.pathname;
+</script>
 </body>
 </html>
