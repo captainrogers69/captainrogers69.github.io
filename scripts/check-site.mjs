@@ -71,6 +71,9 @@ function checkLock() {
 function checkFinal() {
   for (const p of ['Readme.txt', 'changelog.txt', 'forms', 'assets/vendor', 'about.html', 'portfolio.html'])
     if (existsSync(r(p))) fail('template leftover: ' + p);
+  // résumé URLs the owner has shared; they must keep resolving
+  for (const f of ['public/Mayank_Yadav_Senior_Flutter_Engineer.pdf', 'public/Mayank_FullStackFlutter v5.pdf'])
+    if (!existsSync(r(f))) fail('shared résumé URL missing: ' + f);
   if (!existsSync(r('404.html'))) fail('404.html missing');
   else if (!read('404.html').includes('href="/"')) fail('404.html has no link to /');
   const head = read('index.html').split('<body')[0];
