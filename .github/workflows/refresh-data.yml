@@ -14,7 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sh scripts/build-data.sh
+      - run: node scripts/check-site.mjs
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh contribution data [skip ci]"
+          commit_message: "chore: refresh contribution data"
           file_pattern: assets/js/contrib-data.js

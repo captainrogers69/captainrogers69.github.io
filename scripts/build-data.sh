@@ -7,6 +7,9 @@ OUT="$(dirname "$0")/../assets/js/contrib-data.js"
 TMP=$(mktemp)
 trap 'rm -f "$TMP" "$TMP.js"' EXIT
 case "$SRC" in http*) curl -fsSL "$SRC" -o "$TMP" ;; *) cat "$SRC" > "$TMP" ;; esac
-node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(typeof c.stats?.total!=="number"||!(c.days?.length>0))process.exit(1)' "$TMP"
+# every field the page reads; a renamed field upstream would otherwise commit a file that blanks the site
+node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")),s=c.stats||{},l=c.lifetime||{};
+const ok=typeof c.generated==="string"&&c.days?.length>0&&typeof s.total==="number"&&"current_streak" in s&&"longest_streak" in s&&"best_day" in s&&"busiest_month" in s&&typeof l.total==="number"&&"since" in l&&"public_repos" in l;
+if(!ok)process.exit(1)' "$TMP"
 { printf 'window.CONTRIB = '; cat "$TMP"; printf ';\n'; } > "$TMP.js"
 mv "$TMP.js" "$OUT"

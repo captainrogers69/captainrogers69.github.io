@@ -45,13 +45,13 @@ function checkData() {
 const LOCK = 'docs/design/004-boot/index.html';
 function checkLock() {
   if (!sha(LOCK).startsWith('ed32a2ae0b0b016e')) fail('lock drifted: ' + LOCK);
-  const body = s => s.slice(s.indexOf('<body'));
-  const want = body(read(LOCK)).replaceAll('../data.js', 'assets/js/contrib-data.js').replaceAll('../../../', '');
-  const got = body(read('index.html'));
+  // whole document; only the production head lines (icon, touch icon, og) may be added
+  const want = read(LOCK).replaceAll('../data.js', 'assets/js/contrib-data.js').replaceAll('../../../', '');
+  const got = read('index.html').split('\n').filter(l => !/^<link rel="(icon|apple-touch-icon)"|^<meta property="og:/.test(l)).join('\n');
   if (want !== got) {
     const a = want.split('\n'), b = got.split('\n');
     const i = a.findIndex((l, k) => l !== b[k]);
-    fail(`index.html body differs from lock at body line ${i + 1}: ${(b[i] ?? '<eof>').slice(0, 120)}`);
+    fail(`index.html differs from lock at line ${i + 1}: ${(b[i] ?? '<eof>').slice(0, 120)}`);
   }
 }
 
@@ -63,6 +63,10 @@ function checkFinal() {
   const head = read('index.html').split('<body')[0];
   for (const k of ['og:title', 'og:description', 'og:image', 'rel="apple-touch-icon"'])
     if (!head.includes(k)) fail('head missing ' + k);
+  const wf = read('.github/workflows/refresh-data.yml');
+  if (wf.includes('[skip ci]')) fail('workflow: [skip ci] may stop the Pages deploy');
+  const chk = wf.indexOf('node scripts/check-site.mjs'), commit = wf.indexOf('git-auto-commit-action');
+  if (chk < 0 || chk > commit) fail('workflow: check-site must run before the commit step');
 }
 
 // build-data.sh must reject bad input without touching the data file
@@ -80,7 +84,11 @@ function selfTest() {
     if (run('empty.json', '{}') !== 1) fail('self-test: {} accepted');
     if (run('bad.json', 'not json') !== 1) fail('self-test: invalid JSON accepted');
     if (sha('assets/js/contrib-data.js') !== before) fail('self-test: bad input changed data file');
-    const ok = { generated: '2099-01-01', stats: { total: 1 }, lifetime: { total: 1 }, days: [{ date: '2099-01-01', count: 1 }] };
+    const ok = { generated: '2099-01-01', stats: { total: 1, current_streak: 1, longest_streak: 1, best_day: {}, busiest_month: {} },
+      lifetime: { total: 1, since: 2021, public_repos: 1 }, days: [{ date: '2099-01-01', count: 1 }] };
+    const { lifetime, ...noLifetime } = ok;
+    if (run('nolife.json', JSON.stringify(noLifetime)) !== 1) fail('self-test: input without lifetime accepted');
+    if (sha('assets/js/contrib-data.js') !== before) fail('self-test: incomplete input changed data file');
     if (run('ok.json', JSON.stringify(ok)) !== 0) fail('self-test: valid input rejected');
     else if (loadData()?.generated !== '2099-01-01') fail('self-test: valid input not written');
   } finally { writeFileSync(data, orig); }

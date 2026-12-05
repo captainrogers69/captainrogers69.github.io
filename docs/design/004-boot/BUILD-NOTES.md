@@ -37,3 +37,7 @@ Two findings are false positives:
    - The unlit story words (#3A3A3C, 1.74:1) are the scroll-lit effect by design. They could rest a step brighter.
 2. **Focus.** The app-row buttons show no visible focus ring.
 3. **Scripts off.** With JS blocked, the hero line and its two buttons stay at opacity 0.
+
+## After merge
+
+Run **Refresh contribution data** once by hand (Actions, then "Run workflow"). Then confirm a "pages build and deployment" run follows the bot commit. If none follows, deploy with `actions/deploy-pages` or push with a PAT (review finding, 2026-12-06).
