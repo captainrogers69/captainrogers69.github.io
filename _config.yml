@@ -1,0 +1,6 @@
+# GitHub Pages: keep internal docs and tooling off the public site.
+exclude:
+  - docs
+  - scripts
+  - REDESIGN-BRIEF.md
+  - REDESIGN-BRIEF-v2.md

@@ -1,0 +1,21 @@
+name: Refresh contribution data
+
+"on":
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/build-data.sh
+      - run: node scripts/check-site.mjs
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh contribution data"
+          file_pattern: assets/js/contrib-data.js

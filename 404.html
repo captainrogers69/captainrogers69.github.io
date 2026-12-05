@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not found · Mayank Yadav</title>
+<link rel="icon" href="/assets/img/favicon.jpg">
+<style>
+html,body{margin:0;height:100%;background:#0A0A0A;color:#F2F2F7;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+main{min-height:100%;display:grid;place-content:center;padding:24px}
+.p{color:#39d353}.d{color:#8E8E93}
+a{color:#0A84FF}a:focus-visible{outline:2px solid #0A84FF;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<p><span class="p">mayank@codevit</span> <span class="d">~ %</span> cd <span id="path"></span></p>
+<p class="d">no such page</p>
+<p><a href="/">back to the portfolio</a></p>
+</main>
+<script>
+// pages from the old template, and the old résumé link, move to where they live now
+const MOVED={"/about.html":"/","/contact.html":"/","/services.html":"/","/service-details.html":"/","/starter-page.html":"/","/portfolio.html":"/","/portfolio-details.html":"/","/project-details.html":"/","/public/%20Mayank_Yadav_Senior_Flutter_Engineer.pdf":"/public/Mayank_FullStackFlutter%20v5.pdf"};
+const to=MOVED[location.pathname];
+if(to)location.replace(to);
+else document.getElementById('path').textContent=location.pathname;
+</script>
+</body>
+</html>
