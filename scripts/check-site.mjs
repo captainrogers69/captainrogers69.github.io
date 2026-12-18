@@ -29,7 +29,7 @@ function checkRefs(page) {
   }
   // nothing loaded from other sites: the server's CSP would block it, and it leaks visitors to third parties
   for (const [m] of html.matchAll(/<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)="https?:[^"]*"/g))
-    fail(`${page}: loads from another site: ${m.slice(0, 120)}`);
+    if (!/rel="canonical"/.test(m)) fail(`${page}: loads from another site: ${m.slice(0, 120)}`); // canonical only names a URL
 }
 
 // (a2) asset paths written inside JS: quoted 'assets/…' / 'public/…' strings, and the frame map's
@@ -91,7 +91,7 @@ function checkFinal() {
     if (!head.includes(k)) fail('head missing ' + k);
   // internal docs stay off the public site
   const cfg = existsSync(r('_config.yml')) ? read('_config.yml') : '';
-  for (const x of ['docs', 'scripts', 'README.md', 'REDESIGN-BRIEF.md', 'REDESIGN-BRIEF-v2.md'])
+  for (const x of ['docs', 'scripts', 'README.md', 'netlify.toml', 'REDESIGN-BRIEF.md', 'REDESIGN-BRIEF-v2.md'])
     if (!new RegExp('^\\s*-\\s*' + x.replace('.', '\\.') + '\\s*$', 'm').test(cfg)) fail('_config.yml does not exclude ' + x);
   // old template URLs and the old résumé redirect from 404.html to pages that exist
   const nf = existsSync(r('404.html')) ? read('404.html') : '';

@@ -6,6 +6,9 @@ The design of the portfolio. Plain HTML, CSS and JS, no build step.
 | ----- | ---- |
 | `https://mayank-mobiledev.in` | The main copy, on the server. Deployed from mobile-dev: `scripts/deploy.sh portfolio ~/Downloads/Proj/captainrogers69.github.io` |
 | `https://captainrogers69.github.io` | GitHub Pages serves the same files on every push |
+| `https://mayank-mobiledev.netlify.app` | Redirects everything to the main domain (`netlify.toml`) |
+
+The main page names `https://mayank-mobiledev.in/` as the main copy (`<link rel="canonical">`), so search engines treat the others as duplicates.
 
 Nothing in this repo runs on its own: no workflows. Only you change it.
 
@@ -51,4 +54,4 @@ It checks:
 - the shared résumé URLs still work
 - `_config.yml` keeps `docs/`, `scripts/` and the `.md` files off GitHub Pages
 
-Internal files (`docs/`, `scripts/`, `*.md`, `_config.yml`) are not deployed to the server either: mobile-dev's `deploy.sh` skips them.
+Internal files (`docs/`, `scripts/`, `*.md`, `_config.yml`, `netlify.toml`) are not deployed to the server either: mobile-dev's `deploy.sh` skips them.

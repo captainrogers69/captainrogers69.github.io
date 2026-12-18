@@ -1,0 +1,7 @@
+# The old Netlify copy (mayank-mobiledev.netlify.app) sends every visitor to the main domain.
+# Netlify reads this file; GitHub Pages and the server ignore it (_config.yml, deploy.sh).
+[[redirects]]
+  from = "/*"
+  to = "https://mayank-mobiledev.in/:splat"
+  status = 301
+  force = true

@@ -3,5 +3,6 @@ exclude:
   - docs
   - scripts
   - README.md
+  - netlify.toml
   - REDESIGN-BRIEF.md
   - REDESIGN-BRIEF-v2.md
