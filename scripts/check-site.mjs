@@ -47,7 +47,8 @@ function checkJsPaths() {
 
 // (b) the fallback numbers, checked with the page's own clean(); tampered data must be rejected
 function pageClean() {
-  const page = read('index.html'), a = page.indexOf('function clean(c){'), b = page.indexOf('/* wait up to');
+  // works whatever the formatting: from `function clean(` up to `function loadData(`
+  const page = read('index.html'), a = page.search(/function\s+clean\s*\(/), b = page.search(/function\s+loadData\s*\(/);
   if (a < 0 || b < a) throw new Error('clean() not found in index.html');
   const ctx = {};
   vm.runInNewContext(page.slice(a, b) + ';this.clean=clean', ctx);
