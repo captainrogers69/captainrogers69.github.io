@@ -1,4 +1,6 @@
-window.CONTRIB = {
+// Fallback numbers, shown when the live file from the profile repo can't be loaded.
+// Not updated automatically. To refresh it, see README.md.
+window.CONTRIB_FALLBACK = {
   "user": "captainrogers69",
   "generated": "2026-12-18",
   "days": [

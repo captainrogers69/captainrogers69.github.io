@@ -9,9 +9,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.jpg">
 <meta property="og:title" content="Mayank Yadav · Senior Mobile Engineer">
 <meta property="og:description" content="Mayank Yadav builds Flutter apps for Android, iOS and macOS. Senior Mobile Engineer at CodeVIT.">
-<meta property="og:image" content="https://captainrogers69.github.io/assets/img/profile-img.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://mayank-mobiledev.in/assets/img/profile-img.png">
 <script>
 /* 004 · Boot, elevated. ?skip bypasses the intro, ?intro=0.5 freezes a frame, ?reload forces the hot-reload
    (?reload=hold keeps it on screen), ?theme=dark|paper|flutter|green, ?open=<app>, ?term=help,ls%20apps */
@@ -24,6 +22,8 @@ if(q.has('skip')||q.has('open')||q.has('term')||(r&&!q.has('reload')))h.classNam
 else if(q.has('reload')||seen)h.className='noboot reload'})();
 </script>
 <style>
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/JetBrainsMono-Regular.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/JetBrainsMono-SemiBold.woff2) format("woff2")}
 :root{--bg:#0A0A0A;--term:#0d1117;--ink:#F2F2F7;--mute:#8E8E93;--dim:#3A3A3C;--line:#1C1C1E;--raise:#2C2C2E;--live:#39d353;--link:#0A84FF;
 --g0:#161b22;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;
 --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -239,8 +239,7 @@ dialog.flip .case-top,dialog.flip .case-head>div:last-child,dialog.flip .case-he
 .term-in .p{color:var(--live);white-space:nowrap}
 .term-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e6edf3;font:inherit;caret-color:#e6edf3;min-height:44px}
 .term-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 var(--pad);border-top:1px solid #30363d;font:12px var(--mono);color:#8d96a0}
-.term-bar a{color:#8d96a0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.term-bar a:hover{color:#e6edf3}
-.console .term-bar button{position:static;border:0;background:none;color:#8d96a0;min-height:44px;padding:0}
+.console .term-bar button{margin-left:auto;position:static;border:0;background:none;color:#8d96a0;min-height:44px;padding:0}
 .console .term-bar button:hover{color:#e6edf3}
 
 /* ---------- theme control ---------- */
@@ -271,7 +270,6 @@ dialog.flip .case-top,dialog.flip .case-head>div:last-child,dialog.flip .case-he
  .case-top>span:first-child{display:none}
  .case-top>span:last-child{display:flex;gap:8px;width:100%;justify-content:space-between}
  .console{font-size:13px}
- .term-bar a{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -343,13 +341,36 @@ dialog.flip .case-top,dialog.flip .case-head>div:last-child,dialog.flip .case-he
 <div class="console" id="console" role="dialog" aria-label="Terminal">
  <div class="term-out" id="tout" aria-live="polite"></div>
  <form class="term-in" id="tform" autocomplete="off"><label class="p" for="tin">mayank@codevit <i>~</i> %</label><input id="tin" name="cmd" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></form>
- <div class="term-bar"><a href="whoami/index.html">full whoami terminal ↗</a><button type="button" data-console>close <kbd>esc</kbd></button></div>
+ <div class="term-bar"><button type="button" data-console>close <kbd>esc</kbd></button></div>
 </div>
 
-<script src="assets/js/contrib-data.js"></script>
+<script src="assets/js/contrib-fallback.js"></script>
 <script src="assets/js/projects-data.js"></script>
 <script>
-const C=window.CONTRIB,S=C.stats,L=C.lifetime,P=PROJECTS;
+/* ---------- numbers: live from the profile repo, else the built-in fallback ----------
+   clean() checks every field before anything uses it: counts must be whole numbers, dates must look
+   like 2026-12-18, levels 0-4. Anything else is rejected, so the page only ever writes plain numbers
+   and dates into its HTML, whatever the file contains. */
+const DATA_URL='https://raw.githubusercontent.com/captainrogers69/captainrogers69/main/data/contributions.json';
+function clean(c){
+ const n=v=>Number.isInteger(v)&&v>=0&&v<1e7,ymd=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v),ym=v=>typeof v==='string'&&/^\d{4}-\d{2}$/.test(v);
+ const s=c&&c.stats,l=c&&c.lifetime,d=c&&c.days;
+ if(!s||!l||!ymd(c.generated)||!Array.isArray(d)||!d.length||d.length>400)return null;
+ if(!d.every(x=>x&&ymd(x.date)&&n(x.count)&&[0,1,2,3,4].includes(x.level)))return null;
+ if(![s.total,s.current_streak,s.longest_streak,l.total,l.since,l.public_repos].every(n))return null;
+ if(!s.best_day||!ymd(s.best_day.date)||!n(s.best_day.count)||!s.busiest_month||!ym(s.busiest_month.month))return null;
+ return{generated:c.generated,days:d.map(x=>({date:x.date,count:x.count,level:x.level})),
+  stats:{total:s.total,current_streak:s.current_streak,longest_streak:s.longest_streak,
+   best_day:{date:s.best_day.date,count:s.best_day.count},busiest_month:{month:s.busiest_month.month}},
+  lifetime:{total:l.total,since:l.since,public_repos:l.public_repos}}}
+/* wait up to 2 s for the live file, then draw the page once */
+function loadData(ms){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+ return fetch(DATA_URL,{signal:ctl.signal,cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
+  .finally(()=>clearTimeout(t)).then(j=>clean(j)||clean(window.CONTRIB_FALLBACK))}
+loadData(2000).then(start);
+
+function start(C){
+const S=C.stats,L=C.lifetime,P=PROJECTS;
 const fmt=n=>Number(n).toLocaleString('en-US'),$=s=>document.querySelector(s);
 const day=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const year=C.generated.slice(0,4),IMG='assets/img/portfolio/';
@@ -623,6 +644,7 @@ addEventListener('keydown',e=>{if(html.classList.contains('booting'))return;
  $('#skipintro').addEventListener('click',done);
  addEventListener('keydown',done,{once:true});box.addEventListener('pointerdown',done);
 })();
+}
 </script>
 </body>
 </html>
