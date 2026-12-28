@@ -2,7 +2,9 @@
 
 2026-12-28. Compares the proposed page (`docs/design/006/`) with the live site (design 004, root `index.html`).
 
-**Verdict: go with 006, after the fixes below.** Two bugs must be fixed first. The live site has not been changed.
+**Verdict: go with 006.** The fixes below were made in 006 later the same day. What remains is testing on real devices and Mayank's approval. The live site has not been changed.
+
+The comparison and first impression describe 006 before the fixes.
 
 Two AI reviewers looked at it:
 
@@ -38,60 +40,69 @@ Would keep 006 open, "easily": "A tells me he's a developer; B shows me apps I c
   3. What he did on each app: role, team, result.
 - **Also:** the invoice screens are dull and small, the LinkedIn tile looks empty, "35% faster" needs a source, and "press the backtick key" makes no sense on a phone.
 
-## To fix
+## Fixed
 
-Line numbers are for `root.html`. Edit `page.src.html`, then run `python3 docs/design/006/gen.py`.
+All done. Line numbers are for `root.html` as it was before the fixes. To change the page, edit `page.src.html`, then run `python3 docs/design/006/gen.py`.
 
 ### Must, before launch
 
-- [ ] **Short screens break** (59, 68, 73, 85-87). At 844x390, 720x450, 320x568 and 1920x600 the four commit figures are cut off and can't be reached. The ring runs under the hero text at 844x390, 720x450 and 1280x600, with smaller overlaps at 1366x650 and 1536x730. Use the scroll scene only on tall enough screens, let the year section grow otherwise, and shrink or drop ring frames.
-- [ ] **`/#payx` and `/#manager` open Intelligere on desktop** (491-493). Pick the app from the hash on load and on `hashchange`.
+- [x] **Short screens break** (59, 68, 73, 85-87). At 844x390, 720x450, 320x568 and 1920x600 the four commit figures are cut off and can't be reached. The ring runs under the hero text at 844x390, 720x450 and 1280x600, with smaller overlaps at 1366x650 and 1536x730. Use the scroll scene only on tall enough screens, let the year section grow otherwise, and shrink or drop ring frames.
+- [x] **`/#payx` and `/#manager` open Intelligere on desktop** (491-493). Pick the app from the hash on load and on `hashchange`.
 
 ### Should
 
-- [ ] **Keyboard focus goes behind the green screen** after "Résumé" (437-439).
-- [ ] **Focus rings are hard or impossible to see** (40) on the LinkedIn and Résumé tiles, "See the work", "See DUM-E" and "Get it on Google Play". The terminal input has none (167).
-- [ ] **PayX wording** (309). "People use" is present tense, but the store page is gone. "Eight engineers. One app." overstates it: the résumé says the team worked across several apps. Suggested: "Led eight engineers. Owned PayX."
-- [ ] **AllEvents Manager screens show 2018 events** (307, and the ring). He joined in 2023.
-- [ ] **AllEvents art shows people's full names and towns** (`ae2-1`) and artists' photos (`ae2-4`). Drop both.
-- [ ] **500k downloads on the first screen**, a shorter commit scroll, and no green-square note.
-- [ ] **One line per app on what he did.**
+- [x] **Keyboard focus goes behind the green screen** after "Résumé" (437-439).
+- [x] **Focus rings are hard or impossible to see** (40) on the LinkedIn and Résumé tiles, "See the work", "See DUM-E" and "Get it on Google Play". The terminal input has none (167).
+- [x] **PayX wording** (309). "People use" is present tense, but the store page is gone. "Eight engineers. One app." overstates it: the résumé says the team worked across several apps. Suggested: "Led eight engineers. Owned PayX."
+- [x] **AllEvents Manager screens show 2018 events** (307, and the ring). He joined in 2023.
+- [x] **AllEvents art shows people's full names and towns** (`ae2-1`) and artists' photos (`ae2-4`). Drop both.
+- [x] **500k downloads on the first screen**, a shorter commit scroll, and no green-square note.
+- [x] **One line per app on what he did.**
 
 ### Nice
 
-- [ ] Top bar has the wrong colour after a menu jump (465).
-- [ ] The Weave phone doesn't lift on hover (100, 173); the mini bar has the same rule clash (174).
-- [ ] Say "contributions", not "commits": GitHub's count includes pull requests, issues and reviews.
-- [ ] Hide the backtick hint on phones.
-- [ ] `og:image` is a 1.5 MB portrait. Make a 1200x630 JPG and add `twitter:card`.
-- [ ] Phones download six ring images they never show, and the 92 KB terminal font loads while the terminal is closed.
-- [ ] Screen readers meet 365 separate squares. Give the graph one summary label.
-- [ ] Without JavaScript the graph area is empty. Add a `noscript` line.
-- [ ] With reduced motion at 844x390, the "Year" link lands too low (58).
-- [ ] `?open=toskie` and `?open=gox` do nothing.
+- [x] Top bar has the wrong colour after a menu jump (465).
+- [x] The Weave phone doesn't lift on hover (100, 173); the mini bar has the same rule clash (174).
+- [x] Say "contributions", not "commits": GitHub's count includes pull requests, issues and reviews.
+- [x] Hide the backtick hint on phones.
+- [x] `og:image` is a 1.5 MB portrait. Make a 1200x630 JPG and add `twitter:card`.
+- [x] Phones download six ring images they never show, and the 92 KB terminal font loads while the terminal is closed.
+- [x] Screen readers meet 365 separate squares. Give the graph one summary label.
+- [x] Without JavaScript the graph area is empty. Add a `noscript` line.
+- [x] With reduced motion at 844x390, the "Year" link lands too low (58).
+- [x] `?open=toskie` and `?open=gox` do nothing.
 
-## Needed from Mayank
+Changed differently from the suggestion:
 
-- [ ] Which email goes on the page, and open to jobs, freelance or both?
-- [ ] Role on Intelligere, Go2Homes and Toskie, and one line on what Toskie does.
-- [ ] Newer AllEvents Manager screens, or drop the old ones.
-- [ ] Update the résumé's "450k+ downloads" across all apps. The page says 500k+ for AllEvents alone, and the reviewer saw 1M+ on Google Play.
-- [ ] TypeScript is on the page but not in the résumé. Confirm it.
+- The scroll scene stays on when the whole year fits one screen; other screens get two ordinary sections.
+- The Terminal tile gave way to an email tile, so the backtick hint now lives in the top bar button's tooltip.
+- The graph is one keyboard control: arrow keys read each day.
+- The commit section still comes before the work, with a shorter scroll.
+
+## Answers from Mayank
+
+- Email: added to Contact and the terminal. Availability wasn't given, so the page says "Hiring, or building something?".
+- Role on Intelligere, Go2Homes and Toskie: product engineer, mobile. Toskie's text and screens come from its Google Play listing.
+- AllEvents Manager: dropped from 006. The live page and `assets/js/projects-data.js` still have it until 006 goes live.
+- AllEvents had passed 450k downloads when he left. 006 says 450k; the live page still says 500k.
+- TypeScript stays.
 
 ## Checked, no problem found
 
 Fast scrolling, resizing, reloading mid-page, late data, the notch switcher, terminal commands, sideways scrolling, scroll speed, layout shift, title, description and canonical. Weave and DUM-E claims match their sites. Outbound links work; LinkedIn wasn't checked.
 
+After the fixes: 13 screen sizes from 320x568 to 1920x1080, direct links, keyboard focus, terminal, reduced motion and the site check all pass in headless Chrome. The inspector shows 0 fails at 1440, 768 and 390 px.
+
 **Not tested:** Safari, Firefox, a real phone.
 
 ## Going live
 
-1. Finish the fixes, run `gen.py`, and look at the page again.
+1. Look at the page again.
 2. Test in Safari and on a real phone.
 3. Get Mayank's approval, as `docs/design/004-boot/LOCKED.md` requires, and record it. Lock 006 with its own checksum.
 4. Copy `docs/design/006/root.html` to the root `index.html`.
-5. Update `README.md`: how the numbers load (snapshot first, live data within 6 seconds) and the Geist font. Refresh the fallback numbers.
+5. Update `README.md`: how the numbers load (snapshot first, live data within 6 seconds) and the Geist font. Refresh the fallback numbers. Remove AllEvents Manager and "500k+" from `assets/js/projects-data.js`.
 6. Run `node scripts/check-site.mjs --final`. It must print `ok`.
-7. Deploy with `assets/img/screens/`, `assets/img/mayank.webp` and the Geist fonts.
+7. Deploy with `assets/img/screens/`, `assets/img/og.jpg`, `assets/img/mayank.webp` and the Geist fonts.
 
 Keep `assets/js/projects-data.js` (the site check needs it), `assets/img/profile-img.png` (the sharing image, until replaced) and both résumé PDFs (shared links).
