@@ -1,10 +1,12 @@
 # What remains for 006
 
-2026-12-28. The page is ready to go live once Mayank approves it. Fixed items are in `REVIEW.md`.
+2026-12-28. The page is approved, but more is coming before it goes live. Fixed items are in `REVIEW.md`.
 
 ## Before launch
 
-- [ ] **Mayank approves 006.** `docs/design/004-boot/LOCKED.md` requires it.
+- [x] **Mayank approved 006** on 2026-12-28.
+- [ ] **More additions from Mayank.** Don't put 006 live until he says so.
+- [ ] **Contact tiles, first iteration.** Shorter, each with real content: a copy button, a live 12-week graph, role, handle. Waiting for his opinion.
 - [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll: the Android emulator draws without a graphics chip, so it can't show how smooth that is.
 - [ ] **Résumé.** Mayank is updating it. The PDF lacks CodeVIT, still mentions the Event Manager app, and counts 450k+ downloads across all apps. If the file name changes, update its three links in `page.src.html`.
 
@@ -22,6 +24,7 @@ This also clears what is still wrong on the live site: the dead PayX link, AllEv
 ## Later
 
 - [ ] One real result each for Intelligere, Toskie and Go2Homes. For now they only give the role.
+- [ ] Show the top of the new résumé's first page in its contact tile.
 - [ ] DUM-E: when it ships, change "Nearly ready" and add its download link.
 - [ ] iPhone Safari's bottom toolbar stays green in every section. Cosmetic. Removing the `theme-color` tag doesn't change it.
 - [ ] At 1920x600, one tilted phone comes within a few pixels of the headline.
