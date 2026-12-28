@@ -81,7 +81,7 @@ Changed differently from the suggestion:
 
 ## Answers from Mayank
 
-- Email: added to Contact and the terminal. Availability wasn't given, so the page says "Hiring, or building something?".
+- Email: added to Contact and the terminal. The page says "Open to freelance work and new projects."
 - Role on Intelligere, Go2Homes and Toskie: product engineer, mobile. Toskie's text and screens come from its Google Play listing.
 - AllEvents Manager: dropped from 006. The live page and `assets/js/projects-data.js` still have it until 006 goes live.
 - AllEvents had passed 450k downloads when he left. 006 says 450k; the live page still says 500k.
@@ -93,16 +93,10 @@ Fast scrolling, resizing, reloading mid-page, late data, the notch switcher, ter
 
 After the fixes: 13 screen sizes from 320x568 to 1920x1080, direct links, keyboard focus, terminal, reduced motion and the site check all pass in headless Chrome. The inspector shows 0 fails at 1440, 768 and 390 px.
 
-**Not tested:** Safari, Firefox, a real phone.
+Safari was checked later; see `REMAINING.md`.
 
 ## Going live
 
-1. Look at the page again.
-2. Test in Safari and on a real phone.
-3. Get Mayank's approval, as `docs/design/004-boot/LOCKED.md` requires, and record it. Lock 006 with its own checksum.
-4. Copy `docs/design/006/root.html` to the root `index.html`.
-5. Update `README.md`: how the numbers load (snapshot first, live data within 6 seconds) and the Geist font. Refresh the fallback numbers. Remove AllEvents Manager and "500k+" from `assets/js/projects-data.js`.
-6. Run `node scripts/check-site.mjs --final`. It must print `ok`.
-7. Deploy with `assets/img/screens/`, `assets/img/og.jpg`, `assets/img/mayank.webp` and the Geist fonts.
+Steps and open items: `REMAINING.md`.
 
 Keep `assets/js/projects-data.js` (the site check needs it), `assets/img/profile-img.png` (the sharing image, until replaced) and both résumé PDFs (shared links).
