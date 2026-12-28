@@ -344,7 +344,7 @@ h1 i{display:block;font-style:normal}
   <ul class="sq">
     <li class="rv mail"><a href="mailto:myyadavmayank1998@gmail.com">Email me<small>Open to freelance work and new projects.<br>myyadavmayank1998@gmail.com</small></a><button class="copy" id="copy" type="button" aria-live="polite">Copy address</button></li>
     <li class="rv" style="--i:1"><a class="l3" href="https://www.linkedin.com/in/mayank-mobiledev/">LinkedIn<small>Senior Mobile Engineer at CodeVIT</small></a></li>
-    <li class="rv" style="--i:2"><a class="l0" href="https://github.com/captainrogers69">GitHub<span class="gh"><small id="repos">42 public repos</small><span class="weeks" id="weeks" aria-hidden="true"></span></span></a></li>
+    <li class="rv" style="--i:2"><a class="l0" href="https://github.com/captainrogers69">GitHub<span class="gh"><small id="recent">@captainrogers69</small><span class="weeks" id="weeks" aria-hidden="true"></span></span></a></li>
     <li class="rv" style="--i:3"><a class="l2" href="public/Mayank_FullStackFlutter%20v5.pdf" download>Résumé<small>Download the PDF</small></a></li>
     <li class="rv" style="--i:4"><a class="l1" href="https://x.com/captainroger69">X<small>@captainroger69</small></a></li>
   </ul>
@@ -462,7 +462,7 @@ function draw(c){
   $('#facts').replaceChildren(...f.map(([n,t])=>{const w=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=fmt(n);b.textContent=t;w.append(a,b);return w}));
   // the GitHub tile: the last 12 weeks of the same graph
   const last=c.days.slice(-(11*7+new Date(c.days.at(-1).date+'T00:00:00').getDay()+1));
-  $('#weeks').replaceChildren(...last.map(x=>{const i=document.createElement('i');i.dataset.l=x.level;return i}));$('#repos').textContent=L.public_repos+' public repos';
+  $('#weeks').replaceChildren(...last.map(x=>{const i=document.createElement('i');i.dataset.l=x.level;return i}));$('#recent').textContent=fmt(c.days.slice(-84).reduce((n,x)=>n+x.count,0))+' in the last 12\u00a0weeks';
   $('#upd').textContent='Numbers from GitHub, '+date(c.generated,{day:'numeric',month:'long',year:'numeric'});
   measure();
 }

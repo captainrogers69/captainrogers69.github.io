@@ -6,7 +6,6 @@
 
 - [x] **Mayank approved 006** on 2026-12-28.
 - [ ] **More additions from Mayank.** Don't put 006 live until he says so.
-- [ ] **Contact tiles, first iteration.** Shorter, each with real content: a copy button, a live 12-week graph, role, handle. Waiting for his opinion.
 - [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll: the Android emulator draws without a graphics chip, so it can't show how smooth that is.
 - [ ] **Résumé.** Mayank is updating it. The PDF lacks CodeVIT, still mentions the Event Manager app, and counts 450k+ downloads across all apps. If the file name changes, update its three links in `page.src.html`.
 
@@ -34,6 +33,7 @@ This also clears what is still wrong on the live site: the dead PayX link, AllEv
 
 - Contributions stay between the first screen and the apps, as a break.
 - The page says "Open to freelance work and new projects."
+- Contact keeps the green tiles. Two other layouts were tried and turned down.
 - The LinkedIn link is correct, confirmed by Mayank.
 
 ## Safari, simulator and emulator check
