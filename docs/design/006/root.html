@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayank Yadav · Senior Mobile Engineer</title>
+<meta name="description" content="Mayank Yadav builds Flutter apps for Android, iOS and macOS. Senior Mobile Engineer at CodeVIT.">
+<meta name="theme-color" content="#39d353">
+<link rel="icon" href="assets/img/favicon.jpg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.jpg">
+<meta property="og:title" content="Mayank Yadav · Senior Mobile Engineer">
+<meta property="og:description" content="Mayank Yadav builds Flutter apps for Android, iOS and macOS. Senior Mobile Engineer at CodeVIT.">
+<meta property="og:image" content="https://mayank-mobiledev.in/assets/img/profile-img.png">
+<link rel="canonical" href="https://mayank-mobiledev.in/">
+<link rel="preload" href="assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Geist;src:url(assets/fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url(assets/fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"JetBrains Mono";/* the terminal only: taste-skill-ignore */src:url(assets/fonts/JetBrainsMono-Regular.woff2) format("woff2");font-display:swap}
+:root{
+  /* GitHub's own graph colours, then each app's own colour */
+  --g0:#1c2128;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;
+  --ink:#0d1117;--paper:#f2f3f5;--white:#fff;--soft:#4b525c;--soft-on-ink:#a9b1bb;
+  --weave:#f5c84c;--dume:#ff7a2e;--plum:#2e1322;--ae:#1d4e79;
+  --m:clamp(20px,3vw,44px);--gap:clamp(96px,11vw,168px);--bar:60px;
+  --small:15px;--body:18px;--lead:clamp(20px,1.7vw,24px);--head:clamp(38px,6.2vw,96px);--hero:clamp(50px,6.2vw,100px);
+  --out:cubic-bezier(.16,1,.3,1);--r:14px
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 var(--body)/1.5 Geist,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h2{font-size:var(--head);line-height:1;letter-spacing:-.045em}
+p{text-wrap:pretty}
+ul,ol,dl{list-style:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:var(--m);top:-80px;z-index:60;background:var(--ink);color:#fff;padding:12px 18px}
+.skip:focus{top:8px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;transition:transform .14s var(--out),background-color .2s}
+.btn:hover{background:#2b323c}.btn:active{transform:scale(.96)}
+.btn.lite{background:#fff;color:var(--ink)}.btn.lite:hover{background:#dfe5ea}
+.txt{font-weight:500;text-underline-offset:.2em;text-decoration-thickness:2px;transition:text-decoration-color .2s;display:inline-block;padding:10px 0}
+.txt:hover{text-decoration-color:transparent}
+.sec{position:relative;padding:var(--gap) var(--m);scroll-margin-top:var(--bar)}
+
+/* bar: takes the colour of the section under it */
+.bar{position:fixed;inset:0 0 auto;z-index:40;height:var(--bar);padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;background:var(--bar-bg,var(--g4));color:var(--bar-ink,var(--ink));transition:background-color .3s,color .3s;font-weight:500;font-size:16px}
+.bar a,.bar button{white-space:nowrap;text-decoration:none;padding:10px 0}
+.bar nav{display:flex;gap:clamp(16px,2.2vw,32px)}
+.bar nav a:hover,.bar nav button:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+
+/* the square, opened */
+.stage{position:relative;background:var(--ink)}
+#year{position:absolute;bottom:0;height:100svh;width:1px;pointer-events:none}
+.plane{position:relative;height:100svh;min-height:620px;background:var(--g4);overflow:hidden}
+.core{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:36px 28px 0;pointer-events:none;z-index:2}
+.core>*{pointer-events:auto}
+h1{font-size:var(--hero);line-height:.95;letter-spacing:-.055em;white-space:nowrap}
+h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}
+h1 i{display:block;font-style:normal}
+.say{margin-top:22px;max-width:36ch;min-height:3em;line-height:1.45}
+.acts{display:flex;gap:26px;align-items:center;margin-top:18px}
+.day{position:absolute;left:var(--m);bottom:26px;max-width:22ch;font-size:var(--small);line-height:1.4;z-index:2}
+.fr{--rx:40vw;--ry:36svh;position:absolute;left:calc(50% + cos(var(--a))*var(--rx));top:calc(53% + sin(var(--a))*var(--ry));width:calc(7.3vw + sin(var(--a))*1.5vw);max-width:20svh;transform:translate(-50%,-50%) rotate(calc(sin(var(--a)*2)*11deg));transition:opacity .25s,transform .5s var(--out);z-index:1}
+.fr img{width:100%;border-radius:10px}
+.plane.pick .fr{opacity:.4}
+.plane.pick .fr.on{opacity:1;transform:translate(-50%,-50%) rotate(0deg) scale(1.06);z-index:2}
+
+.year{min-height:100svh;background:var(--ink);color:#fff;padding:calc(var(--bar) + 5svh) var(--m) 5svh;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.year h2{font-size:clamp(44px,9.4vw,150px);line-height:.92;letter-spacing:-.055em}
+.graph{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:clamp(2px,.28vw,4px)}
+.graph i{aspect-ratio:1;border-radius:18%;background:var(--g0)}
+.graph i[data-l="1"]{background:var(--g1)}.graph i[data-l="2"]{background:var(--g2)}.graph i[data-l="3"]{background:var(--g3)}.graph i[data-l="4"]{background:var(--g4)}
+.graph i:hover,.graph i:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.read{margin-top:16px;color:var(--soft-on-ink);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.facts dt{font-size:clamp(30px,3.2vw,48px);font-weight:500;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts dd{color:var(--soft-on-ink);max-width:22ch;line-height:1.4}
+/* scroll scene, only with script and motion allowed */
+.scene .stage{height:230svh}
+.scene .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.scene .plane{position:absolute;inset:0;min-height:0;will-change:transform,clip-path;z-index:2}
+.scene .year{height:100svh}
+.scene .year h2,.scene .facts{opacity:var(--late,0);transform:translateY(calc((1 - var(--late,0))*40px))}
+
+/* Weave */
+.weave{background:var(--weave)}
+.top2{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end}
+.top2 p{font-size:var(--lead);line-height:1.4}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
+.desk{position:relative;margin-top:clamp(40px,5vw,72px);padding:0 0 7% 13%}
+.desk .mac{width:100%;border-radius:var(--r)}
+.desk .phone{position:absolute;left:0;bottom:0;width:21%;border-radius:clamp(14px,2vw,30px);transform:rotate(-3deg)}
+.desk .mini{position:absolute;right:-1%;bottom:0;width:25%;border-radius:var(--r);transform:rotate(2deg)}
+.lift{transition:transform .5s var(--out)}
+.desk .phone:hover{transform:rotate(-1deg) translateY(-10px)}.desk .mini:hover{transform:rotate(0) translateY(-10px)}
+
+/* DUM-E: the section's top edge is the top of a Mac screen */
+.dume{background:var(--dume);color:var(--plum);padding-top:0}
+.notch{position:relative;width:min(100%,1120px);aspect-ratio:2066/600;margin:0 auto}
+.notch img{position:absolute;top:0;left:50%;transform:translateX(-50%) scale(.72,.3);transform-origin:50% 0;opacity:0;transition:transform .55s var(--out),opacity .2s;border-radius:0 0 3.4% 3.4%/0 0 12% 12%}
+.notch img.on{opacity:1;transform:translateX(-50%)}
+.notch .w1{width:64%;border-radius:0 0 18px 18px}.notch .w2{width:60%}.notch .w3{width:100%}
+.dume .top2{margin-top:clamp(48px,6vw,88px);align-items:start}
+.dume .btn{background:var(--plum)}.dume .btn:hover{background:#4c2439}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.keys button{min-height:48px;padding:0 20px;border-radius:99px;background:#ff9a5f;font-weight:500;transition:background-color .2s,color .2s,transform .14s var(--out)}
+.keys button:hover{background:#ffb185}.keys button:active{transform:scale(.96)}
+.keys button[aria-pressed=true]{background:var(--plum);color:#fff}
+
+/* AllEvents: a run of frames, one lifted */
+.ae{background:var(--ae);color:#fff}
+.run{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;align-items:end}
+.run .big{grid-column:1/3;grid-row:1/3;width:100%}
+.run .t{grid-column:3/9;align-self:start;padding-left:clamp(20px,3vw,48px)}
+.run .t p{font-size:var(--lead);line-height:1.4;max-width:46ch;margin:24px 0 28px}
+.run img{border-radius:var(--r);transition:transform .4s var(--out)}
+.run img:not(.big):hover{transform:translateY(-10px)}
+
+/* the rest */
+.more{background:var(--paper)}
+.pick2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);margin-top:clamp(40px,5vw,72px)}
+.names{display:grid;align-content:start;gap:6px}
+.names button{text-align:left;font-size:clamp(28px,4.2vw,66px);font-weight:500;letter-spacing:-.045em;line-height:1.05;padding:14px 0;white-space:nowrap;color:#6b727c;transition:color .2s,transform .4s var(--out)}
+.names button:hover{color:var(--ink)}.names button[aria-pressed=true]{color:var(--ink);transform:translateX(12px)}
+.also{margin-top:24px;color:var(--soft)}
+.panes{display:grid}
+.pane{border-radius:var(--r);padding:clamp(20px,2.4vw,36px);scroll-margin-top:calc(var(--bar) + 64px);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.pane h3{font-size:32px;letter-spacing:-.035em;line-height:1.1;margin-bottom:10px}
+.pane p{max-width:56ch}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shots img{border-radius:10px;width:100%;aspect-ratio:3/4.6;object-fit:cover;object-position:top}
+.p-int{background:#cfdff0}.p-man{background:#bfe6f7}.p-go{background:#dcdfe4}.p-pay{background:var(--ink);color:#fff}
+.p-pay strong{font-weight:500;font-size:clamp(38px,5vw,80px);line-height:1;letter-spacing:-.05em;display:block}
+
+/* about */
+.about{background:var(--white);display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px)}
+.face{overflow:hidden;border-radius:var(--r);align-self:stretch;min-height:420px}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.teams{margin-top:clamp(28px,3vw,48px);display:grid;gap:22px}
+.teams li{display:grid;grid-template-columns:7em 1fr;gap:4px 20px}
+.teams span{font-variant-numeric:tabular-nums;color:var(--soft)}
+.teams b{font-weight:500;font-size:var(--lead);line-height:1.15;display:block}
+
+/* contact: five squares of the graph, opened */
+.contact{background:var(--ink);color:#fff;padding-bottom:36px}
+.sq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(40px,5vw,72px)}
+.sq a,.sq button{aspect-ratio:1;border-radius:var(--r);padding:clamp(16px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;text-decoration:none;font-weight:500;font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em;line-height:1.05;transition:transform .4s var(--out),background-color .25s}
+.sq small{font-size:16px;letter-spacing:0;font-weight:400;line-height:1.4}
+.sq li:first-child{grid-column:span 2;grid-row:span 2}
+.sq li:first-child a{height:100%;width:100%;font-size:clamp(44px,7vw,108px);letter-spacing:-.055em;background:var(--g4);color:var(--ink)}
+.sq li>*{width:100%}
+.l3{background:var(--g3);color:var(--ink)}.l2{background:var(--g2)}.l1{background:var(--g1)}
+.sq a:hover,.sq button:hover{transform:scale(.97)}.sq a:active,.sq button:active{transform:scale(.94)}
+.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;margin-top:36px;font-size:var(--small);color:var(--soft-on-ink)}
+
+/* terminal */
+.console{position:fixed;inset:auto 0 0;z-index:50;height:min(56svh,480px);background:#161b22;color:#e6edf3;font:15px/1.6 "JetBrains Mono",monospace;/* taste-skill-ignore */display:flex;flex-direction:column;padding:20px var(--m) 14px;transform:translateY(102%);visibility:hidden;transition:transform .3s var(--out),visibility 0s .3s}
+.console.open{transform:none;visibility:visible;transition:transform .35s var(--out)}
+#tout{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.console .d{color:#9aa4af}.console .ok,.console .p{color:var(--g4)}.console .err{color:#ff8e86}
+.console form{display:flex;gap:10px;align-items:center;padding-top:10px}
+.console input{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;font-size:16px;outline:0;padding:8px 0}
+.console form button{padding:10px 0;color:#9aa4af}.console form button:hover{color:#fff}
+
+/* entrances: only once the script is running */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*75ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .desk .phone.rv{transform:rotate(-9deg) translateY(60px)}.js .desk .phone.rv.in{transform:rotate(-3deg)}
+.js .desk .mini.rv{transform:rotate(8deg) translateY(60px)}.js .desk .mini.rv.in{transform:rotate(2deg)}
+@keyframes rise{from{transform:translateY(110%)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes deal{from{opacity:0;transform:translate(calc(-50% - cos(var(--a))*14vw),calc(-50% - sin(var(--a))*14svh)) rotate(0) scale(.7)}}
+@media (prefers-reduced-motion:no-preference){
+  h1 i{animation:rise .9s var(--out) both}h1 span+span i{animation-delay:.11s}
+  .say,.acts,.day{animation:up .7s .35s var(--out) both}
+  .fr{animation:deal .9s calc(.1s + var(--n,0)*22ms) var(--out) backwards}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+
+@media (min-width:900px){
+  .js .panes .pane{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .5s var(--out),visibility 0s .3s}
+  .js .panes .pane.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .5s var(--out)}
+  .js .pane h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media (max-width:899px){
+  .names{display:none}.pick2,.about,.top2{grid-template-columns:1fr}.panes{gap:16px}
+  .about .face{aspect-ratio:1;min-height:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .fr{--rx:52vw;width:calc(13vw + sin(var(--a))*1.4vw)}
+  .run{grid-template-columns:repeat(3,1fr);gap:8px}.run .t{grid-column:1/-1;padding:0;margin-bottom:20px}.run .big{grid-column:1/3;grid-row:2/4}
+  .day{display:none}
+  .run>img:last-child{display:none}
+  .pick2>div:first-child{display:contents}.also{order:2;margin:0}.js .also{opacity:1}
+}
+@media (max-width:599px){
+  :root{--body:17px}
+  .bar nav .o{display:none}
+  .fr{--rx:62vw;--ry:39svh;width:20vw;max-width:15.5svh}.fr.side{display:none}
+  .say{font-size:16px;margin-top:16px;max-width:30ch}.acts{margin-top:10px;gap:20px}
+  .graph{gap:3px}
+  .desk{padding:0 0 62% 0}.desk .mac{width:100%}.desk .phone{width:47%}.desk .mini{width:51%;right:0;bottom:4%}
+  .notch{width:100%;aspect-ratio:2066/640}.notch .w1{width:78%}.notch .w2{width:88%}
+  .teams li{grid-template-columns:1fr}
+  .sq{grid-template-columns:1fr 1fr;gap:8px}
+}
+@media (max-width:359px){:root{--hero:42px}.bar{font-size:15px}.bar nav{gap:12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#weave">Skip to the work</a>
+<header class="bar" id="bar">
+  <a href="#top">Mayank Yadav</a>
+  <nav aria-label="Main"><a class="o" href="#year">Year</a><a href="#weave">Work</a><a class="o" href="#about">About</a><a href="#contact">Contact</a><button type="button" data-console>Terminal</button></nav>
+</header>
+<main>
+<div class="stage" id="top" data-bar="#39d353">
+  <span id="year"></span>
+  <div class="pin">
+    <section class="plane" id="plane" aria-labelledby="name">
+<a class="fr side" style="--a:0deg" href="#weave" data-app="weave" aria-label="Weave"><img src="assets/img/screens/weave-phone-up-next.webp" width="700" height="1428" alt=""></a>
+<a class="fr side" style="--a:20deg" href="#allevents" data-app="allevents" aria-label="AllEvents"><img src="assets/img/screens/ae1-1.webp" width="443" height="979" alt=""></a>
+<a class="fr" style="--a:40deg" href="#go2homes" data-app="go2homes" aria-label="Go2Homes"><img src="assets/img/screens/go2home-1.webp" width="547" height="975" alt=""></a>
+<a class="fr" style="--a:60deg" href="#allevents" data-app="allevents" aria-label="AllEvents" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/ae1-4.webp" width="443" height="979" alt=""></a>
+<a class="fr" style="--a:80deg" href="#intelligere" data-app="intelligere" aria-label="Intelligere"><img src="assets/img/screens/intelligere2-1.webp" width="441" height="995" alt=""></a>
+<a class="fr" style="--a:100deg" href="#weave" data-app="weave" aria-label="Weave" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/weave-phone-dark.webp" width="700" height="1428" alt=""></a>
+<a class="fr" style="--a:120deg" href="#allevents" data-app="allevents" aria-label="AllEvents" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/ae2-2.webp" width="445" height="978" alt=""></a>
+<a class="fr" style="--a:140deg" href="#manager" data-app="manager" aria-label="AllEvents Manager"><img src="assets/img/screens/e-manager-2.webp" width="443" height="797" alt=""></a>
+<a class="fr side" style="--a:160deg" href="#go2homes" data-app="go2homes" aria-label="Go2Homes" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/go2home-3.webp" width="547" height="975" alt=""></a>
+<a class="fr side" style="--a:180deg" href="#weave" data-app="weave" aria-label="Weave" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/weave-phone-list.webp" width="700" height="1428" alt=""></a>
+<a class="fr side" style="--a:200deg" href="#allevents" data-app="allevents" aria-label="AllEvents" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/ae2-3.webp" width="445" height="978" alt=""></a>
+<a class="fr" style="--a:220deg" href="#go2homes" data-app="go2homes" aria-label="Go2Homes" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/go2home-4.webp" width="547" height="975" alt=""></a>
+<a class="fr" style="--a:240deg" href="#allevents" data-app="allevents" aria-label="AllEvents" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/ae1-2.webp" width="443" height="979" alt=""></a>
+<a class="fr" style="--a:260deg" href="#intelligere" data-app="intelligere" aria-label="Intelligere" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/intelligere2-4.webp" width="441" height="995" alt=""></a>
+<a class="fr" style="--a:280deg" href="#manager" data-app="manager" aria-label="AllEvents Manager" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/e-manager-1.webp" width="443" height="797" alt=""></a>
+<a class="fr" style="--a:300deg" href="#allevents" data-app="allevents" aria-label="AllEvents" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/ae2-1.webp" width="445" height="978" alt=""></a>
+<a class="fr" style="--a:320deg" href="#go2homes" data-app="go2homes" aria-label="Go2Homes" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/go2home-2.webp" width="547" height="975" alt=""></a>
+<a class="fr side" style="--a:340deg" href="#allevents" data-app="allevents" aria-label="AllEvents" tabindex="-1" aria-hidden="true"><img src="assets/img/screens/ae2-4.webp" width="445" height="978" alt=""></a>
+
+      <div class="core">
+        <h1 id="name"><span><i>Mayank Yadav</i></span> <span><i>ships apps.</i></span></h1>
+        <p class="say" id="say">Senior Mobile Engineer at CodeVIT. I build Flutter apps for phones and Macs.</p>
+        <div class="acts"><a class="btn" href="#weave">See the work</a><a class="txt" href="public/Mayank_FullStackFlutter%20v5.pdf" download>Résumé</a></div>
+      </div>
+      <p class="day" id="day"></p>
+    </section>
+    <section class="year" aria-labelledby="year-h">
+      <h2 id="year-h">1,582 commits in&nbsp;a&nbsp;year.</h2>
+      <div><div class="graph" id="graph" role="group" aria-label="Commits per day"></div><p class="read" id="read"></p></div>
+      <dl class="facts" id="facts"></dl>
+    </section>
+  </div>
+</div>
+
+<section class="sec weave" id="weave" data-bar="#f5c84c" aria-labelledby="weave-h">
+  <div class="top2">
+    <h2 id="weave-h" class="rv">Weave holds your to-dos.</h2>
+    <div class="rv" style="--i:1"><p>My own app. Lists and tasks that work with no signal, ring on the minute, and stay in step across phone, Mac and PC.</p>
+    <div class="links"><a class="txt" href="https://apps.apple.com/app/id6833441810">App Store</a><a class="txt" href="https://play.google.com/store/apps/details?id=com.mobilemayank.weave">Google Play</a><a class="txt" href="https://apps.microsoft.com/detail/9nf92tldjdxx">Microsoft Store</a><a class="txt" href="https://weave.mayank-mobiledev.in">Weave’s site</a></div></div>
+  </div>
+  <div class="desk">
+    <img src="assets/img/screens/weave-mac-up-next.webp" width="1600" height="1000" alt="Weave on a Mac: today’s tasks laid along one line from 07:00 to 23:00" class="mac rv" loading="lazy">
+    <img src="assets/img/screens/weave-phone-list.webp" width="700" height="1428" alt="Weave on a phone: a groceries list on a green sheet" class="phone rv lift" loading="lazy">
+    <img src="assets/img/screens/weave-mini-bar.webp" width="678" height="829" alt="Weave’s mini bar: the Errands list floating above other windows" class="mini rv lift" loading="lazy">
+  </div>
+</section>
+
+<section class="sec dume" id="dume" data-bar="#ff7a2e" aria-labelledby="dume-h">
+  <div class="notch" id="notch">
+    <img src="assets/img/screens/dume-notch.webp" width="1318" height="130" alt="DUM-E closed: album art and sound bars either side of the notch" class="w1" loading="lazy">
+    <img src="assets/img/screens/dume-peeks.webp" width="1236" height="312" alt="DUM-E showing a meeting that starts in one minute, with a Join button" class="w2" loading="lazy">
+    <img src="assets/img/screens/dume-music.webp" width="2066" height="585" alt="DUM-E open: the song playing and the next meetings" class="w3 on" loading="lazy">
+    <img src="assets/img/screens/dume-clipboard.webp" width="2066" height="585" alt="DUM-E’s clipboard, holding a date, a link and a command" class="w3" loading="lazy">
+    <img src="assets/img/screens/dume-agent.webp" width="1236" height="444" alt="DUM-E saying a coding agent is waiting for permission" class="w2" loading="lazy">
+    <img src="assets/img/screens/dume-shelf.webp" width="2066" height="585" alt="DUM-E’s shelf with three dropped files" class="w3" loading="lazy">
+  </div>
+  <div class="top2">
+    <h2 id="dume-h" class="rv">DUM-E lives in your notch.</h2>
+    <div class="rv" style="--i:1">
+      <div class="keys" id="keys" role="group" aria-label="Open the notch"><button type="button" aria-pressed="false">Quiet</button><button type="button" aria-pressed="false">Meeting</button><button type="button" aria-pressed="true">Music</button><button type="button" aria-pressed="false">Clipboard</button><button type="button" aria-pressed="false">Coding agent</button><button type="button" aria-pressed="false">Shelf</button></div>
+      <p>My next one, for the Mac. It tells you what’s coming, keeps what you copy, then goes back to being a notch. Nearly ready.</p>
+      <div class="links"><a class="btn" href="https://dume.mayank-mobiledev.in">See DUM-E</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ae" id="allevents" data-bar="#1d4e79" data-ink="#fff" aria-labelledby="ae-h">
+  <div class="run">
+    <img src="assets/img/screens/ae1-1.webp" width="443" height="979" alt="AllEvents store image: friends beside the app’s home screen" class="big rv" loading="lazy">
+    <div class="t"><h2 id="ae-h" class="rv">AllEvents passed 500k&nbsp;downloads.</h2>
+    <p class="rv" style="--i:1">It finds what’s on near you. I was on the team from 2023 to 2024 and built the search that made events 35% faster to find.</p>
+    <a class="btn lite rv" style="--i:2" href="https://play.google.com/store/apps/details?id=com.amitech.allevents">Get it on Google Play</a></div>
+    <img src="assets/img/screens/ae1-2.webp" width="443" height="979" alt="AllEvents event cards" class="rv" loading="lazy"><img src="assets/img/screens/ae1-3.webp" width="443" height="979" alt="AllEvents listing pages" class="rv" loading="lazy"><img src="assets/img/screens/ae1-4.webp" width="443" height="979" alt="A ticket with its QR code in AllEvents" class="rv" loading="lazy"><img src="assets/img/screens/ae2-1.webp" width="445" height="978" alt="People going to an event" class="rv" loading="lazy"><img src="assets/img/screens/ae2-2.webp" width="445" height="978" alt="Friends’ plans in AllEvents" class="rv" loading="lazy"><img src="assets/img/screens/ae2-3.webp" width="445" height="978" alt="An event saved as interested" class="rv" loading="lazy">
+  </div>
+</section>
+
+<section class="sec more" id="more" data-bar="#f2f3f5" aria-labelledby="more-h">
+  <h2 id="more-h" class="rv">More apps I’ve shipped.</h2>
+  <div class="pick2">
+    <div class="rv"><div class="names" id="names" role="group" aria-label="Choose an app"><button type="button" aria-pressed="true" data-p="intelligere">Intelligere</button><button type="button" aria-pressed="false" data-p="manager">AllEvents Manager</button><button type="button" aria-pressed="false" data-p="go2homes">Go2Homes</button><button type="button" aria-pressed="false" data-p="payx">PayX</button></div><p class="also">Also shipped: Toskie.</p></div>
+    <div class="panes rv" style="--i:1">
+      <article class="pane p-int on" id="intelligere"><div><h3>Intelligere</h3><p>Free invoicing for small and large businesses. Make an invoice, e-invoice or e-way bill, share it, and keep payables and stock in one place.</p><div class="links"><a class="txt" href="https://play.google.com/store/apps/details?id=com.app.intelligere">Google Play</a><a class="txt" href="https://apps.apple.com/in/app/intelligere/id6742895075">App Store</a></div></div><div class="shots"><img src="assets/img/screens/intelligere2-1.webp" width="441" height="995" alt="Buyer details in Intelligere" loading="lazy"><img src="assets/img/screens/intelligere2-2.webp" width="441" height="995" alt="Invoice details in Intelligere" loading="lazy"><img src="assets/img/screens/intelligere2-4.webp" width="441" height="995" alt="Adding a product in Intelligere" loading="lazy"></div></article>
+      <article class="pane p-man" id="manager"><div><h3>AllEvents Manager</h3><p>For the people running the event. It checks guests in with no connection, syncs when there is one, and shows sales as they happen.</p><div class="links"><a class="txt" href="https://play.google.com/store/apps/details?id=com.amitech.alleventsorg">Google Play</a></div></div><div class="shots"><img src="assets/img/screens/e-manager-1.webp" width="443" height="797" alt="Events and ticket sales in AllEvents Manager" loading="lazy"><img src="assets/img/screens/e-manager-2.webp" width="443" height="797" alt="An event’s dashboard" loading="lazy"><img src="assets/img/screens/e-manager2-2.webp" width="443" height="795" alt="Organizer pages" loading="lazy"></div></article>
+      <article class="pane p-go" id="go2homes"><div><h3>Go2Homes</h3><p>Homes to rent or buy near you, with video walkthroughs. Owners, brokers and sellers list their own.</p><div class="links"><a class="txt" href="https://play.google.com/store/apps/details?id=com.rogers.go2homes">Google Play</a></div></div><div class="shots"><img src="assets/img/screens/go2home-1.webp" width="547" height="975" alt="Go2Homes search" loading="lazy"><img src="assets/img/screens/go2home-3.webp" width="547" height="975" alt="A property page in Go2Homes" loading="lazy"><img src="assets/img/screens/go2home-4.webp" width="547" height="975" alt="Listings in Go2Homes" loading="lazy"></div></article>
+      <article class="pane p-pay" id="payx"><div><h3>PayX</h3><p>A payments app people use to send and receive money, and a service other apps can request payments through. I owned it end to end at SoluLab.</p></div><strong>Eight engineers.<br>One app.</strong></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about" data-bar="#ffffff" aria-labelledby="about-h">
+  <div class="face rv"><img id="face" src="assets/img/mayank.webp" width="900" height="1034" alt="Mayank Yadav, in glasses and a dark shirt" loading="lazy"></div>
+  <div><h2 id="about-h" class="rv">Five years, six&nbsp;teams.</h2>
+  <ol class="teams">
+    <li class="rv"><span>2026, now</span><div><b>CodeVIT</b>Senior Mobile Engineer.</div></li>
+    <li class="rv"><span>2025–26</span><div><b>SoluLab</b>Led eight engineers and owned PayX end to end.</div></li>
+    <li class="rv"><span>2024</span><div><b>CodesLabz</b>Built video and audio calls.</div></li>
+    <li class="rv"><span>2023–24</span><div><b>AllEvents</b>Built search, and check-in that works offline.</div></li>
+    <li class="rv"><span>2022–23</span><div><b>WashInTime</b>Went from intern to developer. Wired up four payment gateways.</div></li>
+    <li class="rv"><span>2021–22</span><div><b>Gymin</b>Started as an intern. Put my first app on the Play Store.</div></li>
+  </ol></div>
+</section>
+
+<section class="sec contact" id="contact" data-bar="#0d1117" data-ink="#fff" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="rv">Let’s build something.</h2>
+  <ul class="sq">
+    <li class="rv"><a href="https://www.linkedin.com/in/mayank-mobiledev/">LinkedIn<small>Hiring, or building something? Write to me here.</small></a></li>
+    <li class="rv" style="--i:1"><a class="l3" href="public/Mayank_FullStackFlutter%20v5.pdf" download>Résumé, PDF</a></li>
+    <li class="rv" style="--i:2"><a class="l2" href="https://github.com/captainrogers69">GitHub</a></li>
+    <li class="rv" style="--i:3"><a class="l1" href="https://x.com/captainroger69">X</a></li>
+    <li class="rv" style="--i:4"><button class="l2" type="button" data-console>Terminal<small>Or press the backtick key</small></button></li>
+  </ul>
+  <footer class="end"><span>Mayank Yadav. Flutter, Node.js, TypeScript.</span><span id="upd"></span></footer>
+</section>
+</main>
+
+<div class="console" id="console" role="dialog" aria-label="Terminal" data-ui>
+  <code id="tout" aria-live="polite" tabindex="0"></code>
+  <form id="tform" autocomplete="off"><label class="p" for="tin">~ %</label><input id="tin" name="cmd" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Command"><button type="button" data-console>Close</button></form>
+</div>
+
+<script src="assets/js/contrib-fallback.js"></script>
+<script>
+/* numbers: live from the profile repo, else the built-in fallback. clean() checks every field first, so only
+   plain numbers and dates ever reach the page. */
+const DATA_URL="https://raw.githubusercontent.com/captainrogers69/captainrogers69/main/data/contributions.json";
+function clean(c) {
+  const n = (v) => Number.isInteger(v) && v >= 0 && v < 1e7,
+    ymd = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v),
+    ym = (v) => typeof v === "string" && /^\d{4}-\d{2}$/.test(v);
+  const s = c && c.stats,
+    l = c && c.lifetime,
+    d = c && c.days;
+  if (
+    !s ||
+    !l ||
+    !ymd(c.generated) ||
+    !Array.isArray(d) ||
+    !d.length ||
+    d.length > 400
+  )
+    return null;
+  if (
+    !d.every(
+      (x) =>
+        x &&
+        ymd(x.date) &&
+        n(x.count) &&
+        [0, 1, 2, 3, 4].includes(x.level),
+    )
+  )
+    return null;
+  if (
+    ![
+      s.total,
+      s.current_streak,
+      s.longest_streak,
+      l.total,
+      l.since,
+      l.public_repos,
+    ].every(n)
+  )
+    return null;
+  if (
+    !s.best_day ||
+    !ymd(s.best_day.date) ||
+    !n(s.best_day.count) ||
+    !s.busiest_month ||
+    !ym(s.busiest_month.month)
+  )
+    return null;
+  return {
+    generated: c.generated,
+    days: d.map((x) => ({
+      date: x.date,
+      count: x.count,
+      level: x.level,
+    })),
+    stats: {
+      total: s.total,
+      current_streak: s.current_streak,
+      longest_streak: s.longest_streak,
+      best_day: { date: s.best_day.date, count: s.best_day.count },
+      busiest_month: { month: s.busiest_month.month },
+    },
+    lifetime: {
+      total: l.total,
+      since: l.since,
+      public_repos: l.public_repos,
+    },
+  };
+}
+function loadData(ms) {
+  const ctl = new AbortController(),
+    t = setTimeout(() => ctl.abort(), ms);
+  return fetch(DATA_URL, { signal: ctl.signal, cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+    .finally(() => clearTimeout(t))
+    .then((j) => clean(j) || clean(window.CONTRIB_FALLBACK));
+}
+/* draw from the snapshot at once, then again if the live file arrives */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('en-US'),date=(s,o)=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',o);
+const dm=s=>date(s,{day:'numeric',month:'long'}).replace(' ','\u00a0'),cnt=n=>n===1?'1 commit':fmt(n)+' commits';
+let C,target;
+function draw(c){
+  if(!c)return;C=c;const S=c.stats,L=c.lifetime,g=$('#graph'),phone=innerWidth<600;
+  $('#year-h').textContent=fmt(S.total)+' commits in\u00a0a\u00a0year.';
+  $('#day').textContent=`This green square is ${dm(S.best_day.date)}, my busiest day in a year: ${cnt(S.best_day.count)}.`;
+  // the first column starts on the weekday the data starts on; phones show the latest 26 weeks
+  let d=c.days;if(phone)d=d.slice(-(25*7+new Date(d.at(-1).date+'T00:00:00').getDay()+1));
+  g.replaceChildren(...d.map((x,k)=>{const i=document.createElement('i');i.dataset.l=x.level;i.dataset.t=`${date(x.date,{weekday:'long',day:'numeric',month:'long'})}: ${cnt(x.count)}`;
+    i.setAttribute('role','img');i.setAttribute('aria-label',i.dataset.t);i.tabIndex=k===d.length-1?0:-1;
+    if(!k)i.style.gridRow=new Date(x.date+'T00:00:00').getDay()+1;if(x.date===S.best_day.date){target=i}return i}));
+  if(!target||!target.isConnected)target=g.lastElementChild;
+  const rest=()=>$('#read').textContent=`${phone?'The last 26 weeks. ':''}The busiest square is ${dm(S.best_day.date)}, with ${cnt(S.best_day.count)}.`;rest();
+  g.onpointerover=g.onfocusin=e=>{if(e.target.dataset.t)$('#read').textContent=e.target.dataset.t};g.onpointerleave=rest;
+  const f=[[S.current_streak>6?S.current_streak:S.longest_streak,S.current_streak>6?'days in a row, and counting':'days in a row, my longest run'],[S.best_day.count,'commits on my busiest day'],[L.total,'commits since '+L.since],[L.public_repos,'public repos']];
+  $('#facts').replaceChildren(...f.map(([n,t])=>{const w=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=fmt(n);b.textContent=t;w.append(a,b);return w}));
+  $('#upd').textContent='Commit numbers from GitHub, '+date(c.generated,{day:'numeric',month:'long',year:'numeric'});
+  measure();
+}
+$('#graph').addEventListener('keydown',e=>{const c=[...e.currentTarget.children],i=c.indexOf(e.target),m={ArrowUp:-1,ArrowDown:1,ArrowLeft:-7,ArrowRight:7}[e.key],n=m&&c[i+m];
+  if(m)e.preventDefault();if(n){e.target.tabIndex=-1;n.tabIndex=0;n.focus()}});
+
+/* the scene: the first screen folds into its own square on the graph */
+const plane=$('#plane'),pin=$('.pin'),stage=$('.stage'),bar=$('#bar'),secs=$$('[data-bar]');
+let M=null,tick=0;
+if(!reduce)document.documentElement.classList.add('scene');
+function measure(){if(!target||reduce)return;const p=pin.getBoundingClientRect(),r=target.getBoundingClientRect(),W=p.width,H=p.height,m=Math.min(W,H);
+  M={W,H,m,s:r.width/m,x:r.left-p.left+r.width/2-W/2,y:r.top-p.top+r.height/2-H/2};frame()}
+function frame(){tick=0;
+  let p=0;
+  if(M){const r=stage.getBoundingClientRect();p=Math.max(0,Math.min(1,-r.top/((r.height-innerHeight)*.72)));
+    const e=p*p*(3-2*p),s=Math.pow(M.s,e),k=(1-s)/(1-M.s),c=Math.min(1,p*2.2);
+    plane.style.clipPath=p?`inset(${(M.H-M.m)/2*c}px ${(M.W-M.m)/2*c}px round ${M.m*.18*c}px)`:'';
+    plane.style.transform=p?`translate(${M.x*k}px,${M.y*k}px) scale(${s})`:'';
+    plane.style.pointerEvents=p>.15?'none':'';plane.inert=p>.9;pin.style.setProperty('--late',Math.max(0,Math.min(1,(p-.8)/.18)));
+  }
+  const y=innerHeight*.06;let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<=y)cur=s;
+  const dark=cur===stage&&(M?p>.06:$('.year').getBoundingClientRect().top<=y);
+  bar.style.setProperty('--bar-bg',dark?'#0d1117':cur.dataset.bar);bar.style.setProperty('--bar-ink',dark?'#fff':cur.dataset.ink||'#0d1117');
+  if(!reduce){const f=$('#face'),r=f.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)f.style.transform=`scale(${1.14-.12*Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)))})`}
+}
+const ask=()=>{tick||=requestAnimationFrame(frame)};
+addEventListener('scroll',ask,{passive:true});
+let lw=innerWidth;addEventListener('resize',()=>{if(C&&(innerWidth<600)!==(lw<600))draw(C);lw=innerWidth;measure();ask()});
+draw(clean(window.CONTRIB_FALLBACK));loadData(6000).then(draw);document.fonts.ready.then(measure);frame();
+
+/* pointing at a screen names its app */
+const SAY={weave:'Weave: my own to-do app, for phone, Mac and PC.',allevents:'AllEvents: finds what’s on near you. 500k+ downloads.',go2homes:'Go2Homes: homes to rent or buy near you, with video walkthroughs.',intelligere:'Intelligere: free invoices for small and large businesses.',manager:'AllEvents Manager: checks guests in, even with no connection.'};
+const say=$('#say'),said=say.textContent;
+$$('.fr').forEach((f,i)=>{f.style.setProperty('--n',i);
+  const on=()=>{plane.classList.add('pick');$$('.fr').forEach(x=>x.classList.toggle('on',x.dataset.app===f.dataset.app));say.textContent=SAY[f.dataset.app]},off=()=>{plane.classList.remove('pick');say.textContent=said};
+  f.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&on());f.addEventListener('focus',()=>f.matches(':focus-visible')&&on());f.addEventListener('pointerleave',off);f.addEventListener('blur',off)});
+
+/* DUM-E's notch: plays through once, then it's yours */
+const keys=[...$('#keys').children],views=[...$('#notch').children];let auto;
+const show=i=>{keys.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));views.forEach((v,k)=>{v.classList.toggle('on',k===i);v.toggleAttribute('aria-hidden',false);v.setAttribute('aria-hidden',k!==i)})};
+views.forEach(v=>v.loading='eager');
+show(2);keys.forEach((b,i)=>b.onclick=()=>{clearInterval(auto);auto=-1;show(i)});
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(reduce)return;if(auto===-1)return;const seq=[0,1,3,4,5,2];auto=setInterval(()=>{show(seq.shift());if(!seq.length)clearInterval(auto)},1500)},{threshold:.6}).observe($('#notch'));
+
+/* the other apps */
+const APPS=['intelligere','manager','go2homes','payx'];
+function pick(id){if(!APPS.includes(id))return;$$('.names button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));$$('.pane').forEach(p=>p.classList.toggle('on',p.id===id))}
+$$('.names button').forEach(b=>b.onclick=()=>pick(b.dataset.p));
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)pick(a.hash.slice(1))});
+
+/* entrances */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.run>img').forEach((x,i)=>x.style.setProperty('--i',i));$$('.rv').forEach(x=>io.observe(x));
+
+/* terminal */
+const con=$('#console'),out=$('#tout'),tin=$('#tin'),hist=[];let hi=0,back;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const print=h=>{out.insertAdjacentHTML('beforeend',h+'\n');out.scrollTop=out.scrollHeight};
+const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const WORK=[['weave','Weave','to-dos, my own app'],['dume','DUM-E','Mac notch companion, my own app, nearly ready'],['allevents','AllEvents','event discovery, 500k+ downloads'],['intelligere','Intelligere','invoicing'],['manager','AllEvents Manager','event check-in, works offline'],['go2homes','Go2Homes','real estate'],['payx','PayX','payments']];
+const find=q=>{const k=key(q||'');return k&&(WORK.find(w=>w[0]===k||key(w[1])===k)||WORK.find(w=>key(w[1]).startsWith(k))||WORK.find(w=>key(w[1]).includes(k)))};
+const go=id=>{pick(id);$('#'+id).scrollIntoView({behavior:reduce?'auto':'smooth'})};
+const row=(a,b)=>print(`  <b>${esc(a.padEnd(18))}</b><span class="d">${esc(b)}</span>`);
+const CMDS={
+  help(){[['whoami','who I am'],['ls apps','the apps'],['open <app>','go to one, e.g. open weave'],['stats','numbers from GitHub'],['resume','download my résumé'],['contact','how to reach me'],['clear','clear the screen'],['exit','close the terminal']].forEach(r=>row(...r))},
+  whoami(){print('<b>Mayank Yadav</b>\nSenior Mobile Engineer at CodeVIT');row('before','SoluLab, CodesLabz, AllEvents, WashInTime, Gymin');row('stack','Flutter, Node.js, TypeScript');row('platforms','Android, iOS, macOS')},
+  ls(a){if(a&&!/^apps?\/?$/.test(a))return print(`<span class="err">ls: ${esc(a)}: No such file or directory</span>`);WORK.forEach(w=>row(key(w[1]),w[2]))},
+  open(a){const w=find(a);if(!w)return print(`<span class="err">open: no app called "${esc(a)}"</span> <span class="d">try ls apps</span>`);print(`<span class="ok">opening ${w[1]}</span>`);setTimeout(()=>{toggle(false);go(w[0])},260)},
+  stats(){const S=C.stats,L=C.lifetime;[[fmt(S.total),'commits in a year'],[S.current_streak+' days','current streak'],[S.longest_streak+' days','longest streak'],[S.best_day.count+'','busiest day, '+dm(S.best_day.date)],[fmt(L.total),'commits since '+L.since],[L.public_repos+'','public repos']].forEach(r=>row(...r))},
+  resume(){const a=document.createElement('a');a.href='public/Mayank_FullStackFlutter%20v5.pdf';a.download='';document.body.append(a);a.click();a.remove();print('<span class="ok">downloading the résumé</span>')},
+  contact(){[['LinkedIn','https://www.linkedin.com/in/mayank-mobiledev'],['X','https://x.com/captainroger69'],['GitHub','https://github.com/captainrogers69']].forEach(([n,u])=>print(`  ${n.padEnd(12)}<a href="${u}">${u.slice(8)}</a>`))},
+  clear(){out.innerHTML=''},exit(){toggle(false)}
+};
+function run(v){const r=v.trim();print('<span class="p">~ %</span> '+esc(r));if(!r)return;hist.push(r);hi=hist.length;const[c,...a]=r.split(/\s+/),k=c.toLowerCase();Object.hasOwn(CMDS,k)?CMDS[k](a.join(' ')):print(`<span class="err">zsh: command not found: ${esc(c)}</span> <span class="d">try help</span>`)}
+function complete(v){const m=v.match(/^(\S*)(\s+)?(.*)$/),L=m[2]?(m[1]==='open'?WORK.map(w=>key(w[1])):m[1]==='ls'?['apps']:[]):Object.keys(CMDS),h=L.filter(x=>x.startsWith((m[2]?m[3]:m[1]).toLowerCase()));
+  if(h.length>1)print('<span class="d">'+h.join('  ')+'</span>');return h.length===1?(m[2]?m[1]+' ':'')+h[0]+(m[2]?'':' '):v}
+$('#tform').onsubmit=e=>{e.preventDefault();const v=tin.value;tin.value='';run(v)};
+tin.onkeydown=e=>{if(e.key==='ArrowUp'&&hi>0){e.preventDefault();tin.value=hist[--hi]}else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||''}else if(e.key==='Tab'&&!e.shiftKey&&tin.value){e.preventDefault();tin.value=complete(tin.value)}};
+function toggle(o=!con.classList.contains('open')){con.classList.toggle('open',o);if(o){back=document.activeElement;if(!out.innerHTML)print('<span class="d">Type</span> help<span class="d">, or try</span> open dume');setTimeout(()=>tin.focus({preventScroll:true}),60)}else if(con.contains(document.activeElement))back?.focus({preventScroll:true})}
+$$('[data-console]').forEach(b=>b.onclick=()=>toggle());
+addEventListener('keydown',e=>{if(e.key==='`'){e.preventDefault();toggle()}if(e.key==='Escape')toggle(false)});
+/* old deep links still work: ?open=<app>, ?term=help,ls%20apps */
+{const q=new URLSearchParams(location.search);if(q.has('term')){toggle(true);q.get('term').split(',').filter(Boolean).forEach(run)}const w=q.has('open')&&find(q.get('open')==='notchpeek'?'dume':q.get('open'));if(w)go(w[0])}
+</script>
+</body>
+</html>
