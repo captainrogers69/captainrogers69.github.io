@@ -22,7 +22,8 @@ Two AI reviewers looked at it:
 | PayX | Google Play link returns 404 | No link |
 | Streak | Shows the current streak, now 0 | Shows the longest run, 75 days, when the current one is short |
 | Terminal | Yes | Yes, without `theme` |
-| Boot intro, four themes, case views | Yes | Removed |
+| Boot intro | Yes | Removed, then brought back shorter |
+| Four themes, case views | Yes | Removed |
 | Design inspector fails, 1440 / 390 px | 9 / 7 | 0 / 0 |
 | HTML size | 87 KB | 44 KB |
 

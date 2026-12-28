@@ -7,6 +7,7 @@
 - [x] **Mayank approved 006** on 2026-12-28.
 - [ ] **More additions from Mayank.** Don't put 006 live until he says so.
 - [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll: the Android emulator draws without a graphics chip, so it can't show how smooth that is.
+- [ ] **Android check again,** for the intro, the contact tiles and the text changes. iPhone Safari is done.
 - [ ] **Résumé.** Mayank is updating it. The PDF lacks CodeVIT, still mentions the Event Manager app, and counts 450k+ downloads across all apps. If the file name changes, update its three links in `page.src.html`.
 
 ## Going live
@@ -31,6 +32,7 @@ This also clears what is still wrong on the live site: the dead PayX link, AllEv
 
 ## Decided
 
+- The script intro is back, about 2.5 seconds, on the first visit only. Later visits get a small "reloaded" note. `?intro` or typing `intro` in the terminal replays it; `?skip` leaves it out.
 - Contributions stay between the first screen and the apps, as a break.
 - The page says "Open to freelance work and new projects."
 - Contact keeps the green tiles. Two other layouts were tried and turned down.

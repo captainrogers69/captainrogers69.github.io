@@ -18,7 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mayank-mobiledev.in/">
 <link rel="preload" href="assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+/* the opening: a short terminal run on the first visit, a "reloaded" note after that.
+   ?intro plays it again, ?skip leaves it out. Links to a section and reduced motion never get it. */
+(function(){var h=document.documentElement,q=new URLSearchParams(location.search),seen;h.classList.add('js');
+  if(!q.has('intro')&&(q.has('skip')||q.has('open')||q.has('term')||location.hash))return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  try{seen=localStorage.getItem('intro');localStorage.setItem('intro','1')}catch(e){}
+  if(seen&&!q.has('intro')){h.classList.add('back');return}
+  h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},6000)})()
+</script>
 <style>
 @font-face{font-family:Geist;src:url(assets/fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Geist;src:url(assets/fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -178,6 +187,21 @@ h1 i{display:block;font-style:normal}
 .console input:focus-visible{outline:2px solid var(--g4);box-shadow:none}
 .console form button{padding:10px 0;color:#9aa4af}.console form button:hover{color:#fff}
 
+/* the opening */
+.boot{display:none;position:fixed;inset:0;z-index:70;background:var(--ink);color:#e6edf3;font:clamp(15px,min(1.7vw,2.9svh),28px)/1.7 "JetBrains Mono",monospace;/* taste-skill-ignore */padding:clamp(28px,7svh,72px) var(--m);cursor:pointer;overflow:hidden}
+.intro .boot,.boot.open{display:block}
+.boot .d{color:#9aa4af}.boot .p{color:var(--g4)}.boot b{font-weight:400;display:inline-block;min-width:16ch}
+.boot .cur{display:inline-block;width:.62em;height:1.2em;vertical-align:-.22em;background:var(--g4)}
+.boot .hint{position:absolute;right:var(--m);bottom:24px;font-size:14px;color:#9aa4af}
+.boot .flood{position:absolute;inset:0;background:var(--g4)}
+.fly{position:absolute;white-space:pre;font-family:Geist,system-ui,sans-serif;font-weight:500;line-height:1;transform-origin:0 0}
+.intro h1 i,.intro .say,.intro .acts,.intro .fr{animation-play-state:paused!important}
+.landed h1 span:first-child i{animation:none}
+.note{display:none}
+.back .note{display:block;position:fixed;left:var(--m);bottom:24px;z-index:45;background:var(--ink);color:#e6edf3;padding:10px 16px;border-radius:10px;font:14px/1.4 "JetBrains Mono",monospace;/* taste-skill-ignore */pointer-events:none;animation:note 1.7s var(--out) both}
+.note b{font-weight:400;color:var(--g4)}
+@keyframes note{0%{opacity:0;transform:translateY(12px)}14%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px);visibility:hidden}}
+
 /* entrances: only once the script is running */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*75ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -203,6 +227,7 @@ h1 i{display:block;font-style:normal}
 @media (min-width:900px){.contact{min-height:calc(100svh - var(--bar) + 2px);display:flex;flex-direction:column}.contact .end{margin-top:auto;padding-top:36px}}
 @media (max-width:899px){
   .sq a{aspect-ratio:1}.mail a{aspect-ratio:auto}.gh{flex-direction:column;align-items:flex-start}.mail small{padding:0 0 60px}.copy{right:auto;left:clamp(16px,1.6vw,24px)}
+  .boot .d.w{display:none}
   .names{display:none}.pick2,.about,.top2{grid-template-columns:1fr}.panes{gap:16px}
   .about .face{aspect-ratio:1;min-height:0}.about>div:last-child{display:contents}.about .teams{order:2;margin-top:0}.about h2{order:-1}
   .facts{grid-template-columns:1fr 1fr}
@@ -229,6 +254,7 @@ h1 i{display:block;font-style:normal}
 </head>
 <body>
 <a class="skip" href="#weave">Skip to the work</a>
+<div class="boot" id="boot" aria-hidden="true"></div><p class="note" id="note" aria-hidden="true"></p>
 <header class="bar" id="bar">
   <a href="#top">Mayank Yadav</a>
   <nav aria-label="Main"><a class="o" href="#year">Year</a><a href="#weave">Work</a><a class="o" href="#about">About</a><a href="#contact">Contact</a><button type="button" data-console title="Or press the ` key" aria-keyshortcuts="`">Terminal</button></nav>
@@ -536,13 +562,14 @@ const find=q=>{const k=key(q||'');return k&&(WORK.find(w=>w[0]===k||key(w[1])===
 const go=id=>{pick(id);$('#'+id).scrollIntoView({behavior:reduce?'auto':'smooth'})};
 const row=(a,b)=>print(`  <b>${esc(a.padEnd(18))}</b><span class="d">${esc(b)}</span>`);
 const CMDS={
-  help(){[['whoami','who I am'],['ls apps','the apps'],['open <app>','go to one, e.g. open weave'],['stats','numbers from GitHub'],['resume','download my résumé'],['contact','how to reach me'],['clear','clear the screen'],['exit','close the terminal']].forEach(r=>row(...r))},
+  help(){[['whoami','who I am'],['ls apps','the apps'],['open <app>','go to one, e.g. open weave'],['stats','numbers from GitHub'],['resume','download my résumé'],['contact','how to reach me'],['intro','play the opening again'],['clear','clear the screen'],['exit','close the terminal']].forEach(r=>row(...r))},
   whoami(){print('<b>Mayank Yadav</b>\nSenior Mobile Engineer at CodeVIT');row('before','SoluLab, CodesLabz, AllEvents, WashInTime, Gymin');row('stack','Flutter, Node.js, TypeScript');row('platforms','Android, iOS, macOS')},
   ls(a){if(a&&!/^apps?\/?$/.test(a))return print(`<span class="err">ls: ${esc(a)}: No such file or directory</span>`);WORK.forEach(w=>row(key(w[1]),w[2]))},
   open(a){const w=find(a);if(!w)return print(`<span class="err">open: no app called "${esc(a)}"</span> <span class="d">try ls apps</span>`);print(`<span class="ok">opening ${w[1]}</span>`);setTimeout(()=>{toggle(false);go(w[0])},260)},
   stats(){const S=C.stats,L=C.lifetime;[[fmt(S.total),'contributions in a year'],[S.current_streak+' days','current streak'],[S.longest_streak+' days','longest streak'],[S.best_day.count+'','busiest day, '+dm(S.best_day.date)],[fmt(L.total),'contributions since '+L.since]].forEach(r=>row(...r))},
   resume(){const a=document.createElement('a');a.href='public/Mayank_FullStackFlutter%20v5.pdf';a.download='';document.body.append(a);a.click();a.remove();print('<span class="ok">downloading the résumé</span>')},
   contact(){print('  Email       <a href="mailto:myyadavmayank1998@gmail.com">myyadavmayank1998@gmail.com</a>');[['LinkedIn','https://www.linkedin.com/in/mayank-mobiledev'],['X','https://x.com/captainroger69'],['GitHub','https://github.com/captainrogers69']].forEach(([n,u])=>print(`  ${n.padEnd(12)}<a href="${u}">${u.slice(8)}</a>`))},
+  intro(){location.search='?intro'},
   clear(){out.innerHTML=''},exit(){toggle(false)}
 };
 function run(v){const r=v.trim();print('<span class="p">~ %</span> '+esc(r));if(!r)return;hist.push(r);hi=hist.length;const[c,...a]=r.split(/\s+/),k=c.toLowerCase();Object.hasOwn(CMDS,k)?CMDS[k](a.join(' ')):print(`<span class="err">zsh: command not found: ${esc(c)}</span> <span class="d">try help</span>`)}
@@ -558,6 +585,33 @@ function lift(){const kb=innerHeight-vv.height-vv.offsetTop,up=con.classList.con
   con.style.bottom=up?Math.max(0,kb)+'px':'';con.style.height=up?Math.min(480,vv.height-bar.offsetHeight)+'px':''}
 if(vv){vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}
 addEventListener('keydown',e=>{if(e.key==='`'){e.preventDefault();toggle()}if(e.key==='Escape')toggle(false)});
+/* the opening: the terminal's cursor grows into the green first screen, and the name flies into the headline */
+if(root.classList.contains('back'))$('#note').innerHTML=`<b>~ %</b> reloaded in ${Math.round(performance.now())}ms`;
+if(root.classList.contains('intro'))(async()=>{
+  const box=$('#boot'),wait=ms=>new Promise(r=>setTimeout(r,ms));let over=false;
+  const end=()=>{if(over)return;over=true;root.classList.remove('intro');box.remove();for(const[k,f]of off)removeEventListener(k,f)};
+  const off=['keydown','wheel','touchmove'].map(k=>[k,end]);off.forEach(([k,f])=>addEventListener(k,f,{passive:true}));box.onclick=end;
+  const line=h=>{const d=document.createElement('div');d.innerHTML=h;box.append(d);return d},cur='<span class="cur"></span>',ps='<span class="p">~ %</span> ';
+  const type=async s=>{const d=line(ps+'<span></span>'+cur),o=d.children[1];for(const c of s){o.textContent+=c;await wait(34)}await wait(70);d.lastChild.remove()};
+  await Promise.race([document.fonts.load('16px "JetBrains Mono"'),wait(500)]).catch(()=>{}); // the terminal's font: taste-skill-ignore
+  const hint=line(matchMedia('(hover:none)').matches?'Tap to skip':'Press any key to skip');hint.className='hint';
+  await type('whoami');
+  const me=line(`<span>${[...'Mayank Yadav'].map(c=>`<span>${c}</span>`).join('')}</span>`);line('<span class="d">Senior Mobile Engineer at CodeVIT</span>');await wait(150);
+  await type('ls apps');
+  for(const w of WORK){line(`<b>${esc(w[1])}</b><span class="d w">${esc(w[2])}</span>`);await wait(55)}
+  const c=line(ps+cur).lastChild;await wait(260);if(over)return;
+  // measure where the name is and where it lands, then open
+  const span=$('h1 span'),i=span.firstChild,node=i.firstChild,lift=i.getBoundingClientRect().top-span.getBoundingClientRect().top,size=parseFloat(getComputedStyle(span).fontSize);
+  const from=[...me.firstChild.children].map(x=>x.getBoundingClientRect()),to=from.map((_,k)=>{const x=document.createRange();x.setStart(node,k);x.setEnd(node,k+1);return x.getBoundingClientRect()});
+  const f=c.getBoundingClientRect(),flood=document.createElement('div'),T={duration:640,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'};
+  flood.className='flood';box.append(flood);c.style.visibility=me.style.visibility='hidden';hint.remove();
+  flood.animate([{clipPath:`inset(${f.top}px ${innerWidth-f.right}px ${innerHeight-f.bottom}px ${f.left}px round 2px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],T);
+  const done=[...'Mayank Yadav'].map((ch,k)=>{const g=document.createElement('span'),a=from[k],b=to[k],mid=b.top-lift+b.height/2,s=a.height/b.height*.92;g.className='fly';g.textContent=ch;g.style.cssText=`font-size:${size}px;letter-spacing:0;left:${b.left}px;top:${mid-size/2}px`;box.append(g);
+    return g.animate([{transform:`translate(${a.left-b.left}px,${a.top+a.height/2-mid+size/2}px) scale(${s}) translateY(-${size/2}px)`,color:'#e6edf3'},{color:'#0d1117',offset:.55},{transform:'none',color:'#0d1117'}],{...T,duration:620+k*14}).finished});
+  await wait(430);if(over)return;root.classList.remove('intro');box.classList.add('open');root.classList.add('landed');
+  await Promise.all(done).catch(()=>{});end()
+})();
+
 /* old deep links still work: ?open=<app>, ?term=help,ls%20apps */
 {const q=new URLSearchParams(location.search);if(q.has('term')){toggle(true);q.get('term').split(',').filter(Boolean).forEach(run)}const w=q.has('open')&&find({notchpeek:'dume',gox:'go2homes'}[q.get('open')]||q.get('open'));if(w)go(w[0])}
 </script>
