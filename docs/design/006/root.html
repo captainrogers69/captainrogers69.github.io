@@ -458,7 +458,7 @@ function draw(c){
   g.tabIndex=0;for(const[k,v]of Object.entries({role:'slider','aria-label':`Contributions per day. ${fmt(S.total)} in a year. Arrow keys read each day`,'aria-valuemin':1,'aria-valuemax':cells.length}))g.setAttribute(k,v);set(at,false);
   g.onkeydown=e=>{const n={ArrowUp:at-1,ArrowDown:at+1,ArrowLeft:at-7,ArrowRight:at+7,Home:0,End:cells.length-1}[e.key];if(n===undefined)return;e.preventDefault();at=Math.max(0,Math.min(cells.length-1,n));set(at,true)};
   g.onfocus=()=>g.matches(':focus-visible')&&set(at,true);g.onblur=()=>{set(at,false);rest()};
-  const f=[[S.current_streak>6?S.current_streak:S.longest_streak,S.current_streak>6?'days in a row, and counting':'days in a row, my longest run'],[S.best_day.count,'contributions on my busiest day'],[L.total,'contributions since '+L.since],[L.public_repos,'public repos']];
+  const f=[[S.current_streak>6?S.current_streak:S.longest_streak,S.current_streak>6?'days in a row, and counting':'days in a row, my longest run'],[S.best_day.count,'contributions on my busiest day'],[L.total,'contributions since '+L.since],[3,'stores I publish to']];
   $('#facts').replaceChildren(...f.map(([n,t])=>{const w=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=fmt(n);b.textContent=t;w.append(a,b);return w}));
   // the GitHub tile: the last 12 weeks of the same graph
   const last=c.days.slice(-(11*7+new Date(c.days.at(-1).date+'T00:00:00').getDay()+1));
@@ -540,7 +540,7 @@ const CMDS={
   whoami(){print('<b>Mayank Yadav</b>\nSenior Mobile Engineer at CodeVIT');row('before','SoluLab, CodesLabz, AllEvents, WashInTime, Gymin');row('stack','Flutter, Node.js, TypeScript');row('platforms','Android, iOS, macOS')},
   ls(a){if(a&&!/^apps?\/?$/.test(a))return print(`<span class="err">ls: ${esc(a)}: No such file or directory</span>`);WORK.forEach(w=>row(key(w[1]),w[2]))},
   open(a){const w=find(a);if(!w)return print(`<span class="err">open: no app called "${esc(a)}"</span> <span class="d">try ls apps</span>`);print(`<span class="ok">opening ${w[1]}</span>`);setTimeout(()=>{toggle(false);go(w[0])},260)},
-  stats(){const S=C.stats,L=C.lifetime;[[fmt(S.total),'contributions in a year'],[S.current_streak+' days','current streak'],[S.longest_streak+' days','longest streak'],[S.best_day.count+'','busiest day, '+dm(S.best_day.date)],[fmt(L.total),'contributions since '+L.since],[L.public_repos+'','public repos']].forEach(r=>row(...r))},
+  stats(){const S=C.stats,L=C.lifetime;[[fmt(S.total),'contributions in a year'],[S.current_streak+' days','current streak'],[S.longest_streak+' days','longest streak'],[S.best_day.count+'','busiest day, '+dm(S.best_day.date)],[fmt(L.total),'contributions since '+L.since]].forEach(r=>row(...r))},
   resume(){const a=document.createElement('a');a.href='public/Mayank_FullStackFlutter%20v5.pdf';a.download='';document.body.append(a);a.click();a.remove();print('<span class="ok">downloading the résumé</span>')},
   contact(){print('  Email       <a href="mailto:myyadavmayank1998@gmail.com">myyadavmayank1998@gmail.com</a>');[['LinkedIn','https://www.linkedin.com/in/mayank-mobiledev'],['X','https://x.com/captainroger69'],['GitHub','https://github.com/captainrogers69']].forEach(([n,u])=>print(`  ${n.padEnd(12)}<a href="${u}">${u.slice(8)}</a>`))},
   clear(){out.innerHTML=''},exit(){toggle(false)}
