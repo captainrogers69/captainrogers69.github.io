@@ -1,6 +1,6 @@
 # Portfolio: mayank-mobiledev.in
 
-The design of the portfolio. Plain HTML, CSS and JS, no build step.
+The design of the portfolio. Plain HTML, CSS and JS. The server gets the files as they are.
 
 | Where | What |
 | ----- | ---- |
@@ -12,19 +12,30 @@ The main page names `https://mayank-mobiledev.in/` as the main copy (`<link rel=
 
 Nothing in this repo runs on its own: no workflows. Only you change it.
 
+## Changing the page
+
+`index.html` is design 006. Don't edit it by hand:
+
+1. Edit `docs/design/006/page.src.html`.
+2. Run `python3 docs/design/006/gen.py && cp docs/design/006/root.html index.html`.
+3. Update the checksum in `docs/design/006/LOCKED.md`.
+
+The opening plays on a visitor's first visit. `?intro` plays it again, `?skip` leaves it out, `?open=payx` goes to an app.
+
 ## Where the numbers come from
 
-The commit counts, streak and heatmap are **not stored here**. The page loads them in the visitor's browser from the profile repo:
+The contribution counts, streak and heatmap come from GitHub. The page loads them in the visitor's browser from the profile repo:
 
 `https://raw.githubusercontent.com/captainrogers69/captainrogers69/main/data/contributions.json`
 
 The profile repo's own workflow updates that file once a day.
 
-- `index.html` waits up to 2 seconds for that file, then draws the page once.
+- `index.html` draws at once from `assets/js/contrib-fallback.js`, a snapshot kept here. It then waits up to 6 seconds for the live file and redraws with it.
 - `clean()` in `index.html` checks every field first: counts must be whole numbers, dates like `2026-12-18`, levels 0–4. Anything else is rejected, so nothing but plain numbers and dates reaches the page.
-- If the file can't be loaded or is rejected, the page uses `assets/js/contrib-fallback.js`, a snapshot kept here.
+- If the live file can't be loaded or is rejected, the snapshot stays.
+- "3 stores I publish to" is typed into the page. Change it by hand.
 
-The server's Content-Security-Policy allows the page to read from `raw.githubusercontent.com` (`connect-src`), and nothing else from outside. Fonts are in `assets/fonts/` (JetBrains Mono, OFL licence) for the same reason.
+The server's Content-Security-Policy allows the page to read from `raw.githubusercontent.com` (`connect-src`), and nothing else from outside. Fonts are in `assets/fonts/` for the same reason: Geist for the page, JetBrains Mono for the terminal and the opening. Both use the OFL licence.
 
 ## Refresh the fallback (now and then, by hand)
 

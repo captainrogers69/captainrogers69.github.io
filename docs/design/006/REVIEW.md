@@ -2,7 +2,7 @@
 
 2026-12-28. Compares the proposed page (`docs/design/006/`) with the live site (design 004, root `index.html`).
 
-**Verdict: go with 006.** The fixes below were made in 006 later the same day. What remains is testing on real devices and Mayank's approval. The live site has not been changed.
+**Verdict: go with 006.** The fixes below were made in 006 later the same day. What remains is testing on real devices and Mayank's approval. 006 has since been built into `index.html`; see `REMAINING.md`.
 
 The comparison and first impression describe 006 before the fixes.
 
@@ -84,8 +84,8 @@ Changed differently from the suggestion:
 
 - Email: added to Contact and the terminal. The page says "Open to freelance work and new projects."
 - Role on Intelligere, Go2Homes and Toskie: product engineer, mobile. Toskie's text and screens come from its Google Play listing.
-- AllEvents Manager: dropped from 006. The live page and `assets/js/projects-data.js` still have it until 006 goes live.
-- AllEvents had passed 450k downloads when he left. 006 says 450k; the live page still says 500k.
+- AllEvents Manager: dropped from 006. Removed from `assets/js/projects-data.js` too when 006 was built.
+- AllEvents had passed 450k downloads when he left. The page says 450k.
 - TypeScript stays.
 
 ## Checked, no problem found

@@ -30,7 +30,7 @@ const PROJECTS = {
     tags: [
       "Event Discovery Platform",
       "Personalized Recommendations",
-      "500k+ downloads",
+      "450k+ downloads",
     ],
   },
 
@@ -45,23 +45,6 @@ const PROJECTS = {
     appstore: "",
     description:
       "PayX is a digital payments platform that functions both as a standalone consumer app and an API-driven payment service. It enables users to send and receive payments while also allowing external applications to initiate payment requests and track transaction status in real time. Integrated with banks and payment gateways, PayX ensures reliable payment processing, instant status updates, and seamless buyer–seller transaction flows.",
-  },
-
-  eventsmanager: {
-    id: "allevents_manager",
-    title: "AllEvents Manager",
-    image: "assets/img/portfolio/e-manager.png",
-    shortdescription: "Event Management & Check-In App",
-    description:
-      "Allevents Manager is an event management mobile application designed for organizers to manage on-ground event operations efficiently. The app supports fast attendee check-ins with full offline capability, automatically syncing data once internet connectivity is restored. Event Organizers can list events, monitor real-time attendance analytics, and manage event data from a single platform, ensuring smooth execution even in low-connectivity environments.",
-    playstore:
-      "https://play.google.com/store/apps/details?id=com.amitech.alleventsorg",
-    appstore: "",
-    tags: [
-      "Event Check-In System",
-      "Offline-First Mobile App",
-      "Analytics Dashboard",
-    ],
   },
 
   gox: {

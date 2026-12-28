@@ -1,25 +1,26 @@
 # What remains for 006
 
-2026-12-28. The page is approved, but more is coming before it goes live. Fixed items are in `REVIEW.md`.
+2026-12-28. 006 is approved and is now the site's `index.html`. It goes public when it is pushed and deployed. Fixed items are in `REVIEW.md`.
 
 ## Before launch
 
 - [x] **Mayank approved 006** on 2026-12-28.
-- [ ] **More additions from Mayank.** Don't put 006 live until he says so.
+- [x] **Mayank said to build it** into the site, 2026-12-28.
 - [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll: the Android emulator draws without a graphics chip, so it can't show how smooth that is.
 - [ ] **Android check again,** for the intro, the contact tiles and the text changes. iPhone Safari is done.
 - [ ] **Résumé.** Mayank is updating it. The PDF lacks CodeVIT, still mentions the Event Manager app, and counts 450k+ downloads across all apps. If the file name changes, update its three links in `page.src.html`.
 
 ## Going live
 
-- [ ] Copy `docs/design/006/root.html` to the root `index.html`.
-- [ ] Remove AllEvents Manager and "500k+" from `assets/js/projects-data.js`.
-- [ ] Refresh the fallback numbers in `assets/js/contrib-fallback.js`. They say 1,505 contributions; the live count is 1,582.
-- [ ] Update `README.md` and record the lock for 006.
-- [ ] Run `node scripts/check-site.mjs --final`. It must print `ok`.
+- [x] Copy `docs/design/006/root.html` to the root `index.html`.
+- [x] Remove AllEvents Manager and "500k+" from `assets/js/projects-data.js`.
+- [x] Refresh the fallback numbers in `assets/js/contrib-fallback.js`. They now say 1,582 contributions.
+- [x] Update `README.md` and record the lock for 006.
+- [x] Run `node scripts/check-site.mjs --final`. It must print `ok`.
 - [ ] Commit, push and deploy.
+- [ ] Then open the live site: links, live numbers, résumé download, and the preview image when the link is shared.
 
-This also clears what is still wrong on the live site: the dead PayX link, AllEvents Manager, "500k" and the old NotchPeek name.
+Until then the live site still has the dead PayX link, AllEvents Manager, "500k" and the old NotchPeek name.
 
 ## Later
 

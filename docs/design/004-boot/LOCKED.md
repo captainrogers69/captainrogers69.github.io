@@ -1,5 +1,7 @@
 # Locked: design 004 · Boot, elevated
 
+**Replaced by design 006 on 2026-12-28.** Kept as a record; the build no longer matches it.
+
 Locked by the owner on 2026-12-05. `index.html` in this folder is the approved design, and the build must match it.
 
 - Source: `docs/proposals-archive/004/boot.html` (the archive is git-ignored, so this folder is the tracked copy).
