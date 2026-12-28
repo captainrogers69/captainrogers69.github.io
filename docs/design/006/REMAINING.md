@@ -5,7 +5,7 @@
 ## Before launch
 
 - [ ] **Mayank approves 006.** `docs/design/004-boot/LOCKED.md` requires it.
-- [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll, and type in the terminal. Android Chrome wasn't checked on the emulator: it asks to accept Google's terms first.
+- [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll: the Android emulator draws without a graphics chip, so it can't show how smooth that is.
 - [ ] **Résumé.** Mayank is updating it. The PDF lacks CodeVIT, still mentions the Event Manager app, and counts 450k+ downloads across all apps. If the file name changes, update its three links in `page.src.html`.
 
 ## Going live
@@ -33,11 +33,12 @@ This also clears what is still wrong on the live site: the dead PayX link, AllEv
 - The page says "Open to freelance work and new projects."
 - The LinkedIn link is correct, confirmed by Mayank.
 
-## Safari and simulator check
+## Safari, simulator and emulator check
 
 Every check passed: layout, scroll scene, links to an app, DUM-E switcher, terminal, images, fonts, live numbers and script errors.
 
 - iPhone 17e and iPad mini simulators, iOS 26.5, in Safari.
 - Safari's engine (WebKit) on this Mac at 1440x900, 1366x650, 1920x600, 1024x768 and 844x390. Not the Safari app itself, whose remote control is switched off.
+- Android 13 emulator, Chrome 109, at 320x640 and 412x915, with real taps and typing in the terminal.
 
-Found and fixed: the iPhone keyboard covered the terminal's input, and a thin line showed under the top bar after a menu jump.
+Found and fixed: Chrome before version 111 piled every screen of the ring into the top left corner; the iPhone keyboard covered the terminal's input, and a thin line showed under the top bar after a menu jump.
