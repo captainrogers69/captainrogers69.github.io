@@ -6,7 +6,8 @@
 
 - [x] **Mayank approved 006** on 2026-12-28.
 - [x] **Mayank said to build it** into the site, 2026-12-28.
-- [ ] **Try it on a real iPhone and a real Android phone.** Look at the green screen shrinking on scroll. On the Android emulator the typical frame took 19 to 33 ms, with a few pauses up to 0.25 seconds; a real phone is the fair test.
+- [ ] **Try it on a real iPhone.** Look at the intro and the green screen shrinking on scroll.
+- [x] **Real Android phone** (Realme RMX3392, Android 14, Chrome 159), 2026-12-29. All pass; it scrolls at the screen's full 90 frames a second with a few short pauses. Found and fixed: a strip of page showed between the terminal and the keyboard.
 - [x] **Android, iPad and iPhone checked again** with the intro, contact tiles and text changes, 2026-12-29. All pass.
 - [ ] **Résumé.** Mayank is updating it. The PDF lacks CodeVIT, still mentions the Event Manager app, and counts 450k+ downloads across all apps. If the file name changes, update its three links in `page.src.html`.
 

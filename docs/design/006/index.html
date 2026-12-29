@@ -180,6 +180,8 @@ h1 i{display:block;font-style:normal}
 .console.used{font-family:"JetBrains Mono",monospace/* taste-skill-ignore; set on first open, so the font loads only then */}
 .console{position:fixed;inset:auto 0 0;z-index:50;height:min(56svh,480px);background:#161b22;color:#e6edf3;font-size:15px;line-height:1.6;display:flex;flex-direction:column;padding:20px var(--m) 14px;transform:translateY(102%);visibility:hidden;transition:transform .3s var(--out),visibility 0s .3s}
 .console.open{transform:none;visibility:visible;transition:transform .35s var(--out)}
+/* Chrome on Android still counts its hidden bottom toolbar while the keyboard is open, so the console sits too high: fill the gap under it */
+.console::after{content:"";position:absolute;inset:100% 0 auto;height:120px;background:inherit}
 #tout{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .console .d{color:#9aa4af}.console .ok,.console .p{color:var(--g4)}.console .err{color:#ff8e86}
 .console form{display:flex;gap:10px;align-items:center;padding-top:10px}

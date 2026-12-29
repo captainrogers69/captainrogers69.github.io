@@ -3,7 +3,7 @@
 Approved by the owner on 2026-12-28 and built into the site's `index.html` the same day. It replaces design 004 (`../004-boot/`).
 
 - Source: `page.src.html`. `gen.py` builds `root.html` from it, and the root `index.html` is a copy of `root.html`.
-- sha256 of `root.html` and `index.html`: `21ad509652ed38ef…` (first 16 hex characters). If they differ, the lock has drifted.
+- sha256 of `root.html` and `index.html`: `6f1e78ac92d3e2ec…` (first 16 hex characters). If they differ, the lock has drifted.
 - What is still open: `REMAINING.md`.
 
 ## Changing it
